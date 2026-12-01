@@ -7,6 +7,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -14,6 +15,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -71,7 +73,7 @@ public class MapSearchPage extends SimpleBot {
 							Optional.ofNullable(t.timeYear.timeEnd).orElse(9999),
 							getArea(t),
 							getAspect(t),
-							Arrays.stream(t.bbox).map(BigDecimal::toPlainString).collect(Collectors.joining(","))
+							t.hasBbox()?Arrays.stream(t.bbox).map(BigDecimal::toPlainString).collect(Collectors.joining(",")):null
 					);
 					result.add(r);
 				}
@@ -110,7 +112,7 @@ public class MapSearchPage extends SimpleBot {
 	}
 	
 	private BigDecimal getAspect(TimedResult t) {
-		if(t.bbox.length!=4) return null;
+		if(t.bbox.length!=4 || !t.hasBbox()) return null;
 		
 		var left = WebMercator.longitudeToX(t.bbox[0].doubleValue());
 		var right = WebMercator.longitudeToX(t.bbox[2].doubleValue());
@@ -128,8 +130,10 @@ public class MapSearchPage extends SimpleBot {
     		.header("User-Agent", antiProtectionSecret)
     		.uri(URI.create("https://map.pathfinderwiki.com/latest/search.json")).build();
     	var resp = httpClient.send(request, HttpResponse.BodyHandlers.ofByteArray());
+    	var body = new String(resp.body(), StandardCharsets.UTF_8);
+    	body = body.replaceAll("\"-?Infinity\"", "null");
         
-		var categoriesIn = List.of(Jackson.JSON.readValue(resp.body(), CategoryIn[].class));
+		var categoriesIn = List.of(Jackson.JSON.readValue(body, CategoryIn[].class));
 		var labelCounts = HashMultiset.<String>create();
 		categoriesIn.forEach(cat->cat.entries.forEach(e->labelCounts.add(e.label)));
 		
@@ -214,7 +218,16 @@ public class MapSearchPage extends SimpleBot {
 
 	record CategoryIn(String category, List<ResultIn> entries) {}
 	record ResultIn(String label, List<TimedResult> timed) {}
-	record TimedResult(TimeRange timeYear, TimeRange timeIndex, BigDecimal[] bbox, Double areaM2) {}
+	record TimedResult(TimeRange timeYear, TimeRange timeIndex, BigDecimal[] bbox, Double areaM2) {
+
+		public boolean hasBbox() {
+			if(bbox.length != 4 && bbox.length != 2) return false;
+			for(BigDecimal v:bbox) {
+				if(v==null)
+					return false;
+			}
+			return true;
+		}}
 	record TimeRange(Integer timeStart, Integer timeEnd) {
 		public String toWikitext() {
 			if(timeStart != null) {

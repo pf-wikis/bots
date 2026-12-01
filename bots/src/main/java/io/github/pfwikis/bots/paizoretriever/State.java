@@ -45,7 +45,7 @@ public class State {
 				.url(p.getPath())
 				.price(Optional.ofNullable(v.getPrices())
 					.map(pr->Optional.ofNullable(pr.getRetailPrice()).orElse(pr.getPrice()))
-					.map(pr->pr.getFormattedV2())
+					.map(pr->pr.getValue().compareTo(BigDecimal.ZERO)>0?pr.getFormattedV2():null)
 					.orElse(null)
 				)
 				.categories(categories)
