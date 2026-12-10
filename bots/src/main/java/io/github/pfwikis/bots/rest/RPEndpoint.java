@@ -1,10 +1,11 @@
 package io.github.pfwikis.bots.rest;
 
+import java.time.Duration;
 import java.time.Instant;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.apache.commons.lang3.StringUtils;
 
@@ -28,7 +29,8 @@ import spark.Route;
 @RequiredArgsConstructor
 public abstract class RPEndpoint<T> implements Route {
 
-	private static final Map<Class<? extends Route>, Instant> DISCORD_LOCKS = new HashMap<>();
+	private static final Duration DISCORD_REPORT_INTERVAL = Duration.ofMinutes(30);
+	private static final Map<Class<? extends Route>, Instant> DISCORD_LOCKS = new ConcurrentHashMap<>();
 	private final Class<T> parameterType;
 	private final String endpoint;
 	protected Wiki wiki;
@@ -65,9 +67,17 @@ public abstract class RPEndpoint<T> implements Route {
 			response.status(500);
 			log.error("Failed to execute {} on {}", endpoint, param, e);
 			if(bot.getDiscord() == null || scheduler.isLocalMode()) return null;
-			Instant nextLog = DISCORD_LOCKS.computeIfAbsent(this.getClass(), c->Instant.MIN);
-			if(nextLog.isBefore(Instant.now())) {
-				DISCORD_LOCKS.put(this.getClass(), Instant.now());
+			//report at most once per interval per endpoint class
+			var now = Instant.now();
+			var report = new boolean[] {false};
+			DISCORD_LOCKS.compute(this.getClass(), (c, lastReport)-> {
+				if(lastReport == null || lastReport.plus(DISCORD_REPORT_INTERVAL).isBefore(now)) {
+					report[0] = true;
+					return now;
+				}
+				return lastReport;
+			});
+			if(report[0]) {
 				bot.getDiscord().reportException(bot, e);
 			}
 			return null;
