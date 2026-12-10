@@ -28,6 +28,8 @@ public class RCWatcher extends Schedulable {
 	private final Wiki wiki;
 	private Instant nextEditTimestamp;
 	private Instant nextMoveTimestamp;
+	private long lastRcid = -1;
+	private long lastLogid = -1;
 	private List<RecentChange> edits;
 	private List<LogEvent> moves;
 	
@@ -60,23 +62,35 @@ public class RCWatcher extends Schedulable {
 		);
 	}
 
+	private static final Duration OVERLAP = Duration.ofSeconds(5);
+
 	private void loadChanges() {
 		if(nextEditTimestamp == null) nextEditTimestamp = Instant.now().minus(24, ChronoUnit.HOURS);
 		if(nextMoveTimestamp == null) nextMoveTimestamp = Instant.now().minus(24, ChronoUnit.HOURS);
-		
-		log.info("Querying edits since {}"+nextEditTimestamp);
-		edits = wiki.getSharedApi().getRecentChanges(nextEditTimestamp, null, null);
-		log.info("Querying moves since {}"+nextMoveTimestamp);
-		moves = wiki.getSharedApi().getRecentLogEvents(AAPIQueryLogeventsType.MOVE, nextMoveTimestamp);
+
+		//query with a small overlap and dedupe by rcid/logid so that changes
+		//sharing the same second as the previous cursor are neither skipped nor processed twice
+		log.info("Querying edits since {}", nextEditTimestamp);
+		edits = wiki.getSharedApi().getRecentChanges(nextEditTimestamp.minus(OVERLAP), null, null);
+		log.info("Querying moves since {}", nextMoveTimestamp);
+		moves = wiki.getSharedApi().getRecentLogEvents(AAPIQueryLogeventsType.MOVE, nextMoveTimestamp.minus(OVERLAP));
+
 		Collections.reverse(edits);
 		Collections.reverse(moves);
-		
-		nextEditTimestamp=edits.stream().map(e->e.getTimestamp())
+
+		if(lastRcid >= 0)
+			edits = edits.stream().filter(e->e.getRcid() > lastRcid).toList();
+		if(lastLogid >= 0)
+			moves = moves.stream().filter(e->e.getLogid() > lastLogid).toList();
+
+		nextEditTimestamp = edits.stream().map(RecentChange::getTimestamp)
 			.max(Comparator.naturalOrder())
 			.orElse(nextEditTimestamp);
-		nextMoveTimestamp=moves.stream().map(e->e.getTimestamp())
+		nextMoveTimestamp = moves.stream().map(LogEvent::getTimestamp)
 			.max(Comparator.naturalOrder())
 			.orElse(nextMoveTimestamp);
+		lastRcid = edits.stream().mapToLong(RecentChange::getRcid).max().orElse(lastRcid);
+		lastLogid = moves.stream().mapToLong(LogEvent::getLogid).max().orElse(lastLogid);
 	}
 	
 	

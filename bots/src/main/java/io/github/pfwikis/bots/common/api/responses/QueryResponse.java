@@ -93,6 +93,7 @@ public class QueryResponse extends AnyJson implements IResponse<QueryResponse> {
 	@ToString(callSuper = true)
 	public static class LogEvent extends AnyJson {
 		private int ns; //can't be NS because this might contain outdated namespaces
+		private long logid;
 		@JsonUnwrapped
 		private PageRef title;
 		private Params params;
