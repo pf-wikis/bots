@@ -49,10 +49,18 @@ public class RCWatcher extends Schedulable {
 				
 				for(var change:edits) {
 					handleChange(change.getTitle(), change.getTimestamp());
+					if(change.getTimestamp() != null && (nextEditTimestamp == null || change.getTimestamp().isAfter(nextEditTimestamp))) {
+						nextEditTimestamp = change.getTimestamp();
+					}
+					lastRcid = Math.max(lastRcid, change.getRcid());
 				}
 				edits = null;
 				for(var change:moves) {
 					handleChange(change.getParams().getTargetTitle(), change.getTimestamp());
+					if(change.getTimestamp() != null && (nextMoveTimestamp == null || change.getTimestamp().isAfter(nextMoveTimestamp))) {
+						nextMoveTimestamp = change.getTimestamp();
+					}
+					lastLogid = Math.max(lastLogid, change.getLogid());
 				}
 				moves=null;
 				return null;
@@ -82,15 +90,6 @@ public class RCWatcher extends Schedulable {
 			edits = edits.stream().filter(e->e.getRcid() > lastRcid).toList();
 		if(lastLogid >= 0)
 			moves = moves.stream().filter(e->e.getLogid() > lastLogid).toList();
-
-		nextEditTimestamp = edits.stream().map(RecentChange::getTimestamp)
-			.max(Comparator.naturalOrder())
-			.orElse(nextEditTimestamp);
-		nextMoveTimestamp = moves.stream().map(LogEvent::getTimestamp)
-			.max(Comparator.naturalOrder())
-			.orElse(nextMoveTimestamp);
-		lastRcid = edits.stream().mapToLong(RecentChange::getRcid).max().orElse(lastRcid);
-		lastLogid = moves.stream().mapToLong(LogEvent::getLogid).max().orElse(lastLogid);
 	}
 	
 	
