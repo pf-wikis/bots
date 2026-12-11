@@ -211,6 +211,12 @@ public class Discord implements Closeable {
 	private void doReport(TextChannel channel, Bot<?> bot, String msg, boolean suppressEmbeds) {
 		if(msg.length() > 1500) {
 			var parts = msg.split("\n+");
+			if(parts.length == 1) {
+				for(int i=0;i<msg.length();i+=1400) {
+					doReport(channel, bot, msg.substring(i, Math.min(msg.length(), i+1400)), suppressEmbeds);
+				}
+				return;
+			}
 			for(int i=0;i<parts.length;i++) {
 				var p = parts[i];
 				while(i+1<parts.length && p.length()+parts[i+1].length() < 1400) {
