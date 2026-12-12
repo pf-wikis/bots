@@ -26,6 +26,7 @@ public class RestServer {
 	}
 	
 	public static void stop() {
+		Spark.stop();
 		Spark.awaitStop();
 	}
 	
