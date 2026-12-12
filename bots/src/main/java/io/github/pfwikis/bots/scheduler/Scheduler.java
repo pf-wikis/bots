@@ -145,13 +145,21 @@ public class Scheduler {
 		
 		private final Discord discord;
 		private final AtomicBoolean stop = new AtomicBoolean(false);
+		private volatile Thread workerThread;
 
 		@Override
 		public void run() {
-			var thread = Thread.currentThread();
-			thread.setName("Scheduler Worker");
+			workerThread = Thread.currentThread();
+			workerThread.setName("Scheduler Worker");
 			while(!stop.get()) {
-				var task = Uninterruptibles.takeUninterruptibly(tasks);
+				Task task;
+				try {
+					task = tasks.poll(1, TimeUnit.SECONDS);
+				} catch (InterruptedException e) {
+					Thread.currentThread().interrupt();
+					break;
+				}
+				if(task == null) continue;
 				String name = task.getSchedulable().getName();
 				try {
 					var waitDuration = Duration.between(Instant.now(), task.time).truncatedTo(ChronoUnit.SECONDS);
@@ -161,10 +169,22 @@ public class Scheduler {
 							DurationFormatUtils.formatDurationWords(waitDuration.toMillis(), true,  true),
 							name
 						);
-						Uninterruptibles.sleepUninterruptibly(waitDuration.toSeconds(), TimeUnit.SECONDS);
+						try {
+							Thread.sleep(waitDuration.toMillis());
+						} catch (InterruptedException e) {
+							Thread.currentThread().interrupt();
+							if(stop.get()) {
+								tasks.add(task);
+								break;
+							}
+						}
+					}
+					if(stop.get()) {
+						tasks.add(task);
+						break;
 					}
 					log.info("Executing {}", name);
-					thread.setName(name);
+					workerThread.setName(name);
 					task.run();
 				} catch(Exception e) {
 					log.error("Failed to execute job {}", name, e);
@@ -176,13 +196,15 @@ public class Scheduler {
 						```
 						""".replace("{}", ExceptionUtils.getStackTrace(e)));
 				} finally {
-					thread.setName("Scheduler Worker");
+					workerThread.setName("Scheduler Worker");
 				}
 			}
 		}
 
 		public void stop() {
 			stop.set(true);
+			var t = workerThread;
+			if(t != null) t.interrupt();
 		}
 	}
 
