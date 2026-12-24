@@ -3,12 +3,12 @@ package io.github.pfwikis.bots.rest.endpoints.citetemplate.model;
 import java.util.ArrayList;
 import java.util.List;
 
-import io.github.pfwikis.bots.common.api.model.PageTitle;
 import io.github.pfwikis.bots.common.api.responses.SemanticSubject;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageTitle;
 
 @Setter
 @Getter

@@ -9,10 +9,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import io.github.pfwikis.bots.common.api.model.PageTitle;
 import io.github.pfwikis.bots.facts.model.SConcept;
 import io.github.pfwikis.bots.facts.model.SFactTypes;
 import io.github.pfwikis.bots.facts.model.SProperty;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageTitle;
 
 public class SFactsProperties {
 	public static final SProperty<String> Accessory_type = new SProperty<>(

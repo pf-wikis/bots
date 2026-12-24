@@ -10,11 +10,11 @@ import com.beust.jcommander.Parameters;
 
 import io.github.pfwikis.bots.Runner;
 import io.github.pfwikis.bots.common.Discord;
-import io.github.pfwikis.bots.common.api.responses.QueryResponse.MWUser;
 import io.github.pfwikis.bots.common.bots.Bot;
 import io.github.pfwikis.bots.common.bots.RunContext;
 import io.github.pfwikis.bots.common.bots.SimpleBot;
 import lombok.extern.slf4j.Slf4j;
+import online.hegner.mwapigen.ttrpghistory.action.responses.User;
 
 @Slf4j
 @Parameters
@@ -27,7 +27,7 @@ public class ActivityChecker extends SimpleBot {
 	@Override
 	public void run(RunContext ctx) throws IOException, InterruptedException {
 		var admins = run.getWiki().getAdmins();
-		var oldAdmins = new ArrayList<MWUser>();
+		var oldAdmins = new ArrayList<User>();
 		log.info("Found {} admins", admins.size());
 
 		for(var user:admins) {

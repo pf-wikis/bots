@@ -13,13 +13,13 @@
 @import io.github.pfwikis.bots.facts.util.ConceptUtil
 @import io.github.pfwikis.bots.facts.model.SInfoboxProperty
 @import io.github.pfwikis.bots.facts.SFactsProperties
+@import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle
 @import io.github.pfwikis.bots.facts.model.SProperty
-@import io.github.pfwikis.bots.common.api.model.PageTitle
 @import io.github.pfwikis.bots.utils.StringHelper
 @import io.github.pfwikis.bots.common.Wiki
 @import io.github.pfwikis.bots.rest.endpoints.infobox.autocategorization.AutoCategorizer
 
-@args(Wiki wiki, List<SConcept> concepts, SemanticSubject page, Map<PageTitle, PageTitle> series2Category)
+@args(Wiki wiki, List<SConcept> concepts, SemanticSubject page, Map<MWTitle, MWTitle> series2Category)
 @for(SConcept concept:concepts) {
 	<div class="infobox @ConceptUtil.cssName(concept)">
 		<div class="name">

@@ -38,11 +38,12 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import io.github.pfwikis.bots.common.Wiki;
-import io.github.pfwikis.bots.common.api.model.PageTitle;
 import io.github.pfwikis.bots.common.api.responses.SemanticSubject;
 import io.github.pfwikis.bots.facts.SModel;
 import io.github.pfwikis.bots.facts.model.SConcept;
 import io.github.pfwikis.bots.rest.endpoints.infobox.autocategorization.ACRule.RuleDoc;
+import io.github.pfwikis.bots.utils.WikitextHelper;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
 
 public enum AutoCategorizer {
 
@@ -171,7 +172,7 @@ public enum AutoCategorizer {
 				ctx-> "for each {{#property_link:Author all}}",
 				ctx-> {
 					for(var e:ctx.getSubject().get(Author_all)) {
-						ctx.addCategory("Comics by "+e.toDisplayTitleWikitext());
+						ctx.addCategory("Comics by "+WikitextHelper.toDisplayTitle(e));
 					}
 				}
 			).onlyIf(ctx->ctx.has(Series));
@@ -236,7 +237,7 @@ public enum AutoCategorizer {
 				ctx-> "for each {{#property_link:Region}}",
 				ctx-> ctx.getSubject()
 					.getOr(Region, Collections.emptyList())
-					.forEach(r->ctx.addCategory("Images of "+r.toDisplayTitleWikitext()))
+					.forEach(r->ctx.addCategory("Images of "+WikitextHelper.toDisplayTitle(r)))
 			).onlyIf(ctx->ctx.has(Region));
 		
 		g.ifMatchRule(Map_type, "Poster Map Folio", "Poster Map Folios");
@@ -289,7 +290,7 @@ public enum AutoCategorizer {
 				ctx-> "for each {{#property_link:Author_all}}",
 				ctx-> {
 					for(var e:ctx.getSubject().get(Author_all))
-						ctx.addCategory("Works by "+e.toDisplayTitleWikitext());
+						ctx.addCategory("Works by "+WikitextHelper.toDisplayTitle(e));
 				}
 			).onlyIf(ctx->ctx.has(Author_all));
 		
@@ -298,7 +299,7 @@ public enum AutoCategorizer {
 				ctx-> "for each {{#property_link:Author}}",
 				ctx-> {
 					for(var e:ctx.getSubject().get(Author))
-						ctx.addCategory("Works by "+e.toDisplayTitleWikitext());
+						ctx.addCategory("Works by "+WikitextHelper.toDisplayTitle(e));
 				}
 			).onlyIf(ctx->ctx.has(Author));
 		
@@ -307,7 +308,7 @@ public enum AutoCategorizer {
 				ctx-> "for each {{#property_link:Artist}}",
 				ctx-> {
 					for(var e:ctx.getSubject().get(Artist))
-						ctx.addCategory("Artwork by "+e.toDisplayTitleWikitext());
+						ctx.addCategory("Artwork by "+WikitextHelper.toDisplayTitle(e));
 				}
 			).onlyIf(ctx->ctx.has(Artist));
 		
@@ -316,7 +317,7 @@ public enum AutoCategorizer {
 				ctx-> "for each {{#property_link:Director}}",
 				ctx-> {
 					for(var e:ctx.getSubject().get(Director))
-						ctx.addCategory("Works by "+e.toDisplayTitleWikitext());
+						ctx.addCategory("Works by "+WikitextHelper.toDisplayTitle(e));
 				}
 			).onlyIf(ctx->ctx.has(Director));
 		
@@ -325,7 +326,7 @@ public enum AutoCategorizer {
 				ctx-> "for each {{#property_link:Performer}}",
 				ctx-> {
 					for(var e:ctx.getSubject().get(Performer))
-						ctx.addCategory("Works starring "+e.toDisplayTitleWikitext());
+						ctx.addCategory("Works starring "+WikitextHelper.toDisplayTitle(e));
 				}
 			).onlyIf(ctx->ctx.has(Performer));
 		
@@ -334,7 +335,7 @@ public enum AutoCategorizer {
 				ctx-> "for each {{#property_link:Narrator}}",
 				ctx-> {
 					for(var e:ctx.getSubject().get(Narrator))
-						ctx.addCategory("Works starring "+e.toDisplayTitleWikitext());
+						ctx.addCategory("Works starring "+WikitextHelper.toDisplayTitle(e));
 				}
 			).onlyIf(ctx->ctx.has(Narrator));
 		
@@ -353,13 +354,13 @@ public enum AutoCategorizer {
 		
 	}
 
-	public static String categoriesWikitext(Wiki wiki, SConcept concept, SemanticSubject subject, Map<PageTitle, PageTitle> series2Category) {
+	public static String categoriesWikitext(Wiki wiki, SConcept concept, SemanticSubject subject, Map<MWTitle, MWTitle> series2Category) {
 		var ctx = new ACContext(wiki, concept, subject, series2Category);
 		INSTANCE.rules.calculateCategories(ctx);
 		return ctx.categoriesWikitext();
 	}
 	
-	public static String generateDocs(Wiki server, Map<PageTitle, PageTitle> series2Category) {
+	public static String generateDocs(Wiki server, Map<MWTitle, MWTitle> series2Category) {
 		var sb = new StringBuilder();
 		for(var concept : SModel.getConcepts(server).stream().sorted(Comparator.comparing(SConcept::getName)).toList()) {
 			var ctx = new ACContext(server, concept, null, series2Category);

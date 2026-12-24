@@ -53,7 +53,7 @@ public class RPTimeline extends RPEndpoint<RPTimelineParam> {
 					<div class="timeline-dates">%s</div>
 					<div class="timeline-description">%s</div>
 					""".formatted(
-						e.toPage(),
+						e.getPage(),
 						e.getPrintouts().name(),
 						Optional.ofNullable(e.getPrintouts().source()).map("<ref>%s</ref>"::formatted).orElse(""),
 						formatDate(e.getPrintouts().date().getRaw())
@@ -70,7 +70,7 @@ public class RPTimeline extends RPEndpoint<RPTimelineParam> {
 		var id = "timeline-"+UUID.randomUUID().toString();
 		return RPResult.builder()
 			.block(new RPBlock(RPBlockType.HTML, "<div id=\"%s\" class=\"timeline\"></div>".formatted(id)))
-			.dependsOn(events.stream().map(e->e.toPage().getTitle()).distinct().toList())
+			.dependsOn(events.stream().map(e->e.getPage().getTitle()).distinct().toList())
 			.data(Map.of("id", id, "events", tlEvents))
 			.build();
 	}

@@ -28,10 +28,6 @@ import org.apache.hc.core5.http.io.support.ClassicRequestBuilder;
 import com.beust.jcommander.Parameters;
 import com.google.common.util.concurrent.Uninterruptibles;
 
-import io.github.pfwikis.bots.common.api.generated.params.AAPIEditContentmodel;
-import io.github.pfwikis.bots.common.api.generated.params.NS;
-import io.github.pfwikis.bots.common.api.model.PageRef;
-import io.github.pfwikis.bots.common.api.model.PageTitle;
 import io.github.pfwikis.bots.common.bots.DualBot;
 import io.github.pfwikis.bots.common.bots.RunContext;
 import io.github.pfwikis.bots.paizoretriever.PZCategoryResponse.PZCategory;
@@ -44,6 +40,10 @@ import lombok.Setter;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import net.creativecouple.validation.isbn.ISBN;
+import online.hegner.mwapigen.ttrpghistory.action.parameters.EditContentmodel;
+import online.hegner.mwapigen.ttrpghistory.common.NS;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageRef;
 import tools.jackson.databind.JsonNode;
 
 @Slf4j
@@ -52,7 +52,7 @@ import tools.jackson.databind.JsonNode;
 public class PaizoRetriever extends DualBot {
 	
 	private static final Duration SLEEP = Duration.ofMillis(100);
-	private static final PageTitle STATE_PAGE = PageTitle.of(NS.TEMPLATE, "Paizo store/data");
+	private static final MWTitle STATE_PAGE = MWTitle.of(NS.TEMPLATE, "Paizo store/data");
 	private static final Set<String> WANTED_CATEGORIES = Set.of(
 		"Subscriptions",
 		"Pathfinder",
@@ -196,7 +196,7 @@ public class PaizoRetriever extends DualBot {
 				.append("<wikitext-row>{{Paizo store|not existing}}</wikitext-row>")
 				.append("</wikitext>")
 				.append("}}</noinclude>");
-			api.editIfChange(PageRef.of("Template:Paizo store"), sb.toString(), "Automatic update from store");
+			api.editIfChange(MWTitle.of("Template:Paizo store"), sb.toString(), "Automatic update from store");
 		
 			
 			
@@ -220,11 +220,11 @@ public class PaizoRetriever extends DualBot {
 						if(anyVal)
 							res.set(p.getSku(), r);
 					});
-				var page = PageRef.of(NS.FACTS, "Paizo store/"+e.getKey());
-				api.editJsonIfChange(page, res, "Automatic Update from store", AAPIEditContentmodel.JSONDATA);
+				var page = MWTitle.of(NS.FACTS, "Paizo store/"+e.getKey());
+				api.editJsonIfChange(page, res, "Automatic Update from store", EditContentmodel.JSONDATA);
 			}
 			api.editIfChange(
-				PageRef.of(NS.FACTS, "Paizo store"),
+				MWTitle.of(NS.FACTS, "Paizo store"),
 				"{{Bot created|VirenerusBot#Paizo Retriever}}[[Category:Facts owned by bots]]",
 				"Automatic Update from store"
 			);

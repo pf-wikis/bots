@@ -8,10 +8,10 @@ import java.util.Objects;
 import com.beust.jcommander.Parameters;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
-import io.github.pfwikis.bots.common.api.generated.params.UserGroup;
 import io.github.pfwikis.bots.common.bots.RunContext;
 import io.github.pfwikis.bots.common.bots.SimpleBot;
 import lombok.extern.slf4j.Slf4j;
+import online.hegner.mwapigen.ttrpghistory.common.UserGroup;
 
 @Slf4j
 @Parameters

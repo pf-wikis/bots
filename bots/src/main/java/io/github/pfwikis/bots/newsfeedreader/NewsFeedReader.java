@@ -20,10 +20,11 @@ import com.beust.jcommander.Parameters;
 
 import io.github.pfwikis.bots.common.Style;
 import io.github.pfwikis.bots.common.Wiki;
-import io.github.pfwikis.bots.common.api.generated.params.NS;
-import io.github.pfwikis.bots.common.api.model.PageRef;
 import io.github.pfwikis.bots.common.bots.RunContext;
 import io.github.pfwikis.bots.common.bots.SimpleBot;
+import online.hegner.mwapigen.ttrpghistory.common.NS;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageRef;
 
 @Parameters
 public class NewsFeedReader extends SimpleBot {
@@ -40,7 +41,7 @@ public class NewsFeedReader extends SimpleBot {
 			"<noinclude>{{Bot created|VirenerusBot#%s}}</noinclude>".formatted(this.getBotName())
 			+feed;
 		
-		run.getWiki().editIfChange(PageRef.of(NS.TEMPLATE, "News feeds"), pageContent, "Automatic news feeds update");
+		run.getWiki().editIfChange(MWTitle.of(NS.TEMPLATE, "News feeds"), pageContent, "Automatic news feeds update");
 		
 	}
 	

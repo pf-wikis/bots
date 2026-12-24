@@ -10,7 +10,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.apache.commons.lang3.StringUtils;
 
 import io.github.pfwikis.bots.common.Wiki;
-import io.github.pfwikis.bots.common.api.model.PageTitle;
 import io.github.pfwikis.bots.scheduler.Scheduler;
 import io.github.pfwikis.bots.utils.Jackson;
 import lombok.Builder;
@@ -19,6 +18,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.Singular;
 import lombok.extern.slf4j.Slf4j;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
 import spark.Request;
 import spark.Response;
 import spark.Route;
@@ -85,7 +85,7 @@ public abstract class RPEndpoint<T> implements Route {
 		
 	}
 	
-	protected RPResult error(PageTitle factsPage, String cause, String... extraCategories) {
+	protected RPResult error(MWTitle factsPage, String cause, String... extraCategories) {
 		var sb = new StringBuilder()
 				.append("{{Error|")
 				.append(cause)
@@ -113,7 +113,7 @@ public abstract class RPEndpoint<T> implements Route {
 		@Singular
 		private List<RPBlock> blocks;
 		@Singular("dependency")
-		private List<PageTitle> dependsOn;
+		private List<MWTitle> dependsOn;
 		private String headItem;
 		private Object data;
 	}

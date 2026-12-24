@@ -4,10 +4,11 @@ import java.util.Objects;
 
 import org.apache.commons.lang3.StringUtils;
 
-import com.fizzed.rocker.RockerContent;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageTitle;
 
 public class WikitextHelper {
-
+	
 	public static String ifElse(String cond, String ifTrue, String ifFalse) {
 		cond = Objects.requireNonNull(StringUtils.trimToNull(cond));
 		ifTrue = Objects.requireNonNull(StringUtils.trimToNull(ifTrue));
@@ -52,5 +53,10 @@ public class WikitextHelper {
 		        Objects.requireNonNullElse(ifFalse, "")
 		    ).replaceAll("\\|+\\}\\}$", "}}");
 		}
+	}
+
+	public static String toDisplayTitle(MWTitle p) {
+		//replace this with a cached lookup
+		return "{{#getdisplaytitle:"+p.toFullTitle()+"}}";
 	}
 }

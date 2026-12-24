@@ -3,17 +3,19 @@ package io.github.pfwikis.bots.rest.endpoints.citetemplate;
 import java.util.Collection;
 import java.util.Set;
 
-import io.github.pfwikis.bots.common.api.model.PageTitle;
 import io.github.pfwikis.bots.facts.SModel;
 import io.github.pfwikis.bots.facts.model.SConcept;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWRef;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageTitle;
 
 public class CiteUtil {
 
-	private static Set<PageTitle> TYPES_WITH_CITE = Set.of(
+	private static Set<MWTitle> TYPES_WITH_CITE = Set.of(
 		SModel.ACCESSORY.getPrimaryFactType(),
 		SModel.BOOK.getPrimaryFactType(),
 		SModel.SINGLE_BOOK_AP.getPrimaryFactType(),
-		PageTitle.of("Template:Facts/Map"),
+		MWTitle.of("Template:Facts/Map"),
 		SModel.DECK.getPrimaryFactType(),
 		SModel.VIDEO_GAME.getPrimaryFactType(),
 		SModel.WEB_CITATION.getPrimaryFactType(),

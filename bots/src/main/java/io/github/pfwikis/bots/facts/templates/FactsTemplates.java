@@ -8,8 +8,6 @@ import java.util.stream.Collectors;
 import com.beust.jcommander.Parameters;
 
 import io.github.pfwikis.bots.common.Wiki;
-import io.github.pfwikis.bots.common.api.generated.params.NS;
-import io.github.pfwikis.bots.common.api.model.PageRef;
 import io.github.pfwikis.bots.common.bots.RunContext;
 import io.github.pfwikis.bots.common.bots.SimpleBot;
 import io.github.pfwikis.bots.facts.SFactsProperties;
@@ -19,6 +17,9 @@ import io.github.pfwikis.bots.facts.model.SProperty;
 import io.github.pfwikis.bots.meta.Meta;
 import io.github.pfwikis.bots.rest.endpoints.infobox.autocategorization.AutoCategorizer;
 import lombok.extern.slf4j.Slf4j;
+import online.hegner.mwapigen.ttrpghistory.common.NS;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
 
 @Slf4j
 @Parameters
@@ -35,7 +36,7 @@ public class FactsTemplates extends SimpleBot {
 		handleAutomaticCategorization();
 		
 		if(run.getServer()==Wiki.PF) {
-			make(run.getWiki(), PageRef.of("Template:Facts/Helper/Create page buttons"), MakeTemplateCreatePageButtons.template(concepts));
+			make(run.getWiki(), MWTitle.of(NS.TEMPLATE, "Facts/Helper/Create page buttons"), MakeTemplateCreatePageButtons.template(concepts));
 		}
 		
 		handlePropertyDefinitions();
@@ -47,7 +48,7 @@ public class FactsTemplates extends SimpleBot {
 	
 	private void handleAutomaticCategorization() {
 		run.getWiki().editIfChange(
-				PageRef.of(NS.PROJECT, "Automatic categorization"),
+				MWTitle.of(NS.PROJECT, "Automatic categorization"),
 				"{{Bot created|VirenerusBot#"+botName+"}}"
 				+ "{{tl|Infobox}} adds automatic categories based on the facts page. "
 				+ "This page explains what categories are added.\n\n"
@@ -68,21 +69,21 @@ public class FactsTemplates extends SimpleBot {
 			.filter(p->p.getAllowsPattern() != null)
 			.map(p->" "+p.toSafeName()+"|"+p.getAllowsPattern())
 			.collect(Collectors.joining("\n"));
-		run.getWiki().editIfChange(PageRef.of("MediaWiki:Smw_allows_pattern"), patterns, "Update facts patterns");
+		run.getWiki().editIfChange(MWTitle.of("MediaWiki:Smw_allows_pattern"), patterns, "Update facts patterns");
 		
 		for(var p:SProperty.getAll()) {
-			make(run.getWiki(), PageRef.of(NS.PROPERTY,p.getName()), MakeProperty.template(p));
+			make(run.getWiki(), MWTitle.of(NS.PROPERTY,p.getName()), MakeProperty.template(p));
 		}
 	}
 
 	private void handleConcept(SConcept c) {
 		try {
-			make(run.getWiki(), PageRef.of("Template:Facts/"+c.getName()), MakeTemplate.template(c));
-			make(run.getWiki(), PageRef.of("Template:Facts/"+c.getName()+"/Input"), MakeTemplateInput.template(c));
-			make(run.getWiki(), PageRef.of("Template:Facts/"+c.getName()+"/Ask"), MakeTemplateAsk.template(c.getName(), c));
-			make(run.getWiki(), PageRef.of("Template:Facts/"+c.getName()+"/Show"), MakeTemplateShow.template(c.getName(), c));
-			make(run.getWiki(), PageRef.of("Form:"+c.getName()), MakeForm.template(c.getName(), c.getPluralName(), c, false));
-			make(run.getWiki(), PageRef.of("Category:Facts about "+c.getPluralName()), MakeCategory.template(c.getName(), c.getPluralName(), c));
+			make(run.getWiki(), MWTitle.of("Template:Facts/"+c.getName()), MakeTemplate.template(c));
+			make(run.getWiki(), MWTitle.of("Template:Facts/"+c.getName()+"/Input"), MakeTemplateInput.template(c));
+			make(run.getWiki(), MWTitle.of("Template:Facts/"+c.getName()+"/Ask"), MakeTemplateAsk.template(c.getName(), c));
+			make(run.getWiki(), MWTitle.of("Template:Facts/"+c.getName()+"/Show"), MakeTemplateShow.template(c.getName(), c));
+			make(run.getWiki(), MWTitle.of("Form:"+c.getName()), MakeForm.template(c.getName(), c.getPluralName(), c, false));
+			make(run.getWiki(), MWTitle.of("Category:Facts about "+c.getPluralName()), MakeCategory.template(c.getName(), c.getPluralName(), c));
 			
 			for(var subForm:c.getSubConcepts()) {
 				handleSubForm(c, subForm);
@@ -96,11 +97,11 @@ public class FactsTemplates extends SimpleBot {
 		try {
 			var slashName = parent.getName()+"/"+subForm.getName();
 			var spaceName = parent.getName()+" "+subForm.getPluralName();
-			make(run.getWiki(), PageRef.of("Template:Facts/"+slashName), MakeSubTemplate.template(parent, subForm));
-			make(run.getWiki(), PageRef.of("Template:Facts/"+slashName+"/Ask"), MakeTemplateAsk.template(slashName, subForm));
-			make(run.getWiki(), PageRef.of("Template:Facts/"+slashName+"/Show"), MakeTemplateShow.template(slashName, subForm));
-			make(run.getWiki(), PageRef.of("Form:"+slashName), MakeForm.template(slashName, spaceName, subForm, true));
-			make(run.getWiki(), PageRef.of("Category:Facts about "+spaceName), MakeCategory.template(slashName, spaceName, subForm));
+			make(run.getWiki(), MWTitle.of("Template:Facts/"+slashName), MakeSubTemplate.template(parent, subForm));
+			make(run.getWiki(), MWTitle.of("Template:Facts/"+slashName+"/Ask"), MakeTemplateAsk.template(slashName, subForm));
+			make(run.getWiki(), MWTitle.of("Template:Facts/"+slashName+"/Show"), MakeTemplateShow.template(slashName, subForm));
+			make(run.getWiki(), MWTitle.of("Form:"+slashName), MakeForm.template(slashName, spaceName, subForm, true));
+			make(run.getWiki(), MWTitle.of("Category:Facts about "+spaceName), MakeCategory.template(slashName, spaceName, subForm));
 		} catch(Exception e) {
 			this.reportException(new RuntimeException("Failed to create facts utilities for "+subForm.getName(), e));
 		}

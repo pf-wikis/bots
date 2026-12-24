@@ -1,21 +1,19 @@
 package io.github.pfwikis.bots.common.api.model;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
-
 import org.assertj.core.api.SoftAssertions;
 import org.assertj.core.api.junit.jupiter.InjectSoftAssertions;
 import org.assertj.core.api.junit.jupiter.SoftAssertionsExtension;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-import io.github.pfwikis.bots.common.api.generated.params.Interwiki;
-import io.github.pfwikis.bots.common.api.generated.params.NS;
+import online.hegner.mwapigen.ttrpghistory.common.Interwiki;
+import online.hegner.mwapigen.ttrpghistory.common.NS;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageRef;
 
 @ExtendWith(SoftAssertionsExtension.class)
-class PageTitleTest {
+class MWTitleTest {
 	
 	@InjectSoftAssertions
 	private SoftAssertions softly;
@@ -30,7 +28,7 @@ class PageTitleTest {
 		""")
 	
 	void test(String in, Interwiki expectedInterwiki, NS expectedNS, String expectedName, String expectedHash) {
-		var p = PageTitle.of(in);
+		var p = MWTitle.of(in);
 		softly.assertThat(p.getInterwiki()).isEqualTo(expectedInterwiki);
 		softly.assertThat(p.getNs()).isEqualTo(expectedNS);
 		softly.assertThat(p.getName()).isEqualTo(expectedName);

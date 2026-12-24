@@ -3,10 +3,10 @@ package io.github.pfwikis.bots.utils;
 import com.fizzed.rocker.RockerModel;
 
 import io.github.pfwikis.bots.common.WikiAPI;
-import io.github.pfwikis.bots.common.api.model.ContainsPageRef;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWRef;
 
 public class RockerHelper {
-	public static void make(WikiAPI wiki, ContainsPageRef page, RockerModel template) {
+	public static void make(WikiAPI wiki, MWRef page, RockerModel template) {
 		var txt = makeWikitext(template);
 		wiki.editIfChange(page, txt, "Automatic regeneration of template");
 	}

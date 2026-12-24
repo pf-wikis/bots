@@ -5,11 +5,11 @@ import java.util.stream.Collectors;
 
 import io.github.pfwikis.bots.common.Discord;
 import io.github.pfwikis.bots.common.Wiki;
-import io.github.pfwikis.bots.common.api.generated.params.NS;
-import io.github.pfwikis.bots.common.api.model.PageRef;
 import io.github.pfwikis.bots.common.bots.RunContext;
 import io.github.pfwikis.bots.common.bots.SimpleBot;
 import lombok.extern.slf4j.Slf4j;
+import online.hegner.mwapigen.ttrpghistory.common.NS;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
 
 @Slf4j
 public class MapCheckLinksWithoutArticles extends SimpleBot {
@@ -22,12 +22,12 @@ public class MapCheckLinksWithoutArticles extends SimpleBot {
 	public void run(RunContext ctx) throws IOException {
 		if(run.getServer() == Wiki.SF) return;
 		
-		var res = run.getWiki().getHTML(PageRef.of(NS.PROJECT, "Map Locations Without Articles"));
+		var res = run.getWiki().getHTML(MWTitle.of(NS.PROJECT, "Map Locations Without Articles"));
 		
 		var links = res.getLinks()
 			.stream()
 			.filter(l->
-				l.isExists()
+				Boolean.TRUE.equals(l.getExists())
 				&& !l.getNs().isTalk()
 				&& !l.getTitle().getName().equals("Map")
 				&& l.getNs() != NS.USER

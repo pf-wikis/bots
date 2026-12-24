@@ -7,15 +7,15 @@ import java.util.regex.Pattern;
 
 import com.beust.jcommander.Parameters;
 
-import io.github.pfwikis.bots.common.api.generated.params.NS;
-import io.github.pfwikis.bots.common.api.model.AAPIExceptions.AAPIException;
-import io.github.pfwikis.bots.common.api.model.PageRef;
-import io.github.pfwikis.bots.common.api.model.PageTitle;
 import io.github.pfwikis.bots.common.api.responses.SemanticAsk.Result;
 import io.github.pfwikis.bots.common.bots.RunContext;
 import io.github.pfwikis.bots.common.bots.SimpleBot;
 import io.github.pfwikis.bots.utils.StringHelper;
 import lombok.extern.slf4j.Slf4j;
+import online.hegner.mwapigen.ttrpghistory.common.Exceptions.ApiException;
+import online.hegner.mwapigen.ttrpghistory.common.NS;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageRef;
 
 @Slf4j
 @Parameters
@@ -35,10 +35,10 @@ public class Maintenance extends SimpleBot {
 
 	private void protectBotCreatedPages() {
 		
-		for(var p:run.getWiki().getPagesTranscluding(PageRef.of(NS.TEMPLATE, "Bot created"))) {
+		for(var p:run.getWiki().getPagesTranscluding(MWTitle.of(NS.TEMPLATE, "Bot created"))) {
 			if(p.getPage().toString().startsWith("Template:Bot created")) continue;
 			
-			log.info("Checking protection of {}", p.toPageTitle());
+			log.info("Checking protection of {}", p.getPage());
 			if(!run.getWiki().isProtected(p.getPage())) {
 				log.info("Protecting {}", p.getPage());
 				run.getWiki().protect(p.getPage(), "edit=sysop|move=sysop", "Bot created page");
@@ -47,20 +47,19 @@ public class Maintenance extends SimpleBot {
 	}
 
 	private static Set<NS> REDIRECT_NS = EnumSet.of(NS.FILE, NS.TEMPLATE, NS.FACTS);
-	private void resolveAndRemoveRedirects() throws AAPIException {
+	private void resolveAndRemoveRedirects() throws ApiException {
 		var redirects = run.getWiki().getAllRedirects().stream()
-			.filter(r->REDIRECT_NS.contains(r.getPage().getTitle().getNs()))
+			.filter(r->REDIRECT_NS.contains(r.getPage().getNs()))
 			.toList();
 		log.info("There are {} redirects that are not necessary", redirects.size());
 		for(var red:redirects) {
-			var from = red.getPage().getTitle();
-			var fromTitle = from.getName();
+			var from = red.getPage();
 			var fromTitlePattern = StringHelper.titleToPattern(from.getName(), true);
 			var fromPattern = Pattern.quote(from.getNs().getPrefix())+fromTitlePattern;
 			
 			//temporary workaround until manually resolved
-			if(from.equals(PageTitle.of(NS.TEMPLATE, "Iconic"))) continue;
-			var to = red.getDatabaseResult().toPageTitle();
+			if(from.equals(MWTitle.of(NS.TEMPLATE, "Iconic"))) continue;
+			var to = red.getDatabaseResult().getPageTitle();
 			
 			var uses = new HashSet<PageRef>(run.getWiki().getImageUsage(from));
 			uses.addAll(run.getWiki().getPagesLinkingTo(from));

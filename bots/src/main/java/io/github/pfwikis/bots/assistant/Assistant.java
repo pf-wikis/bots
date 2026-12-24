@@ -5,18 +5,19 @@ import java.util.Objects;
 
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 
 import com.beust.jcommander.Parameters;
 
 import io.github.pfwikis.bots.common.Discord;
-import io.github.pfwikis.bots.common.api.generated.params.NS;
-import io.github.pfwikis.bots.common.api.model.PageRef;
-import io.github.pfwikis.bots.common.api.model.PageTitle;
 import io.github.pfwikis.bots.common.bots.RunContext;
 import io.github.pfwikis.bots.common.bots.SimpleBot;
 import io.github.pfwikis.bots.utils.Jackson;
 import io.github.pfwikis.bots.utils.StringHelper;
 import lombok.extern.slf4j.Slf4j;
+import online.hegner.mwapigen.ttrpghistory.common.NS;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageRef;
 
 @Slf4j
 @Parameters
@@ -58,7 +59,7 @@ public class Assistant extends SimpleBot {
 		log.info("Got task from issue: {}", env);
 		if(!StringUtils.isBlank(env)) {
 			var task = Jackson.JSON.readValue(env, Task.class);
-			if(run.getServer().getWikiNamespace().equalsIgnoreCase(task.getWiki())) {
+			if(run.getServer().getSite().getProjectNamespace().equalsIgnoreCase(task.getWiki())) {
 				execute(task);
 				taskDone = true;
 			}
@@ -78,14 +79,14 @@ public class Assistant extends SimpleBot {
 			Objects.requireNonNull(task.getReplaceWith());
 			String oldExt = FilenameUtils.getExtension(task.getImage());
 			String newExt = FilenameUtils.getExtension(task.getReplaceWith());
-			var oldFile = PageRef.of(task.getImage()).withNS(NS.FILE);
+			var oldFile = MWTitle.of(task.getImage()).withNS(NS.FILE);
 			if(oldExt.equals(newExt) || !run.getWiki().exists(oldFile)) {
 				throw new IllegalStateException("Invalid inputs");
 			}
 			
 			
 			var description = run.getWiki().getWikitext(oldFile);
-			var name = PageTitle.of(NS.FILE, oldFile.getTitle().getName().substring(0, oldFile.getTitle().getName().lastIndexOf('.'))+"."+newExt);
+			var name = MWTitle.of(NS.FILE, oldFile.getName().substring(0, oldFile.getName().lastIndexOf('.'))+"."+newExt);
 			
 			if(!run.getWiki().exists(name)) {
 				run.getWiki().upload(
@@ -97,9 +98,9 @@ public class Assistant extends SimpleBot {
 			}
 			
 			for(PageRef p:run.getWiki().getImageUsage(oldFile)) {
-				var oldTxt = run.getWiki().getWikitext(p.getTitle());
-				var nameMatcher = StringHelper.titleToPattern(oldFile.getTitle().getName(), false);
-				var txt = oldTxt.replaceAll(nameMatcher, StringUtils.removeStart(name.getName(), "File:"));
+				var oldTxt = run.getWiki().getWikitext(p);
+				var nameMatcher = StringHelper.titleToPattern(oldFile.getName(), false);
+				var txt = oldTxt.replaceAll(nameMatcher, Strings.CS.removeStart(name.getName(), "File:"));
 				if(!oldTxt.equals(txt)) {
 					run.getWiki().edit(p, txt, "Replace image with new version");
 				}
@@ -108,7 +109,7 @@ public class Assistant extends SimpleBot {
 			discord.report(
 				this,
 				"I replaced "
-				+ Discord.wikiLink(run.getServer(), oldFile.getTitle().toString(), "/wiki/"+oldFile)
+				+ Discord.wikiLink(run.getServer(), oldFile.toString(), "/wiki/"+oldFile)
 				+ " with "
 				+ Discord.wikiLink(run.getServer(), name.toString(), "/wiki/"+name)
 			);

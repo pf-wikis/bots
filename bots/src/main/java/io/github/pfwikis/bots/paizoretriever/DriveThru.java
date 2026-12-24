@@ -14,15 +14,16 @@ import org.apache.hc.client5.http.impl.classic.HttpClients;
 import org.apache.hc.core5.http.io.entity.EntityUtils;
 import org.apache.hc.core5.http.io.support.ClassicRequestBuilder;
 
-import io.github.pfwikis.bots.common.api.generated.params.AAPIEditContentmodel;
-import io.github.pfwikis.bots.common.api.generated.params.NS;
-import io.github.pfwikis.bots.common.api.model.PageRef;
 import io.github.pfwikis.bots.common.bots.DualBot;
 import io.github.pfwikis.bots.common.bots.RunContext;
 import io.github.pfwikis.bots.utils.Hash32;
 import io.github.pfwikis.bots.utils.Jackson;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
+import online.hegner.mwapigen.ttrpghistory.action.parameters.EditContentmodel;
+import online.hegner.mwapigen.ttrpghistory.common.NS;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageRef;
 
 @Slf4j
 public class DriveThru extends DualBot {
@@ -101,14 +102,14 @@ public class DriveThru extends DualBot {
 				.forEach(p->res.putObject(p.getKey())
 					.put("DriveThru id", p.getValue())
 				);
-			var page = PageRef.of(NS.FACTS, "Drivethru store/"+e.getKey());
+			var page = MWTitle.of(NS.FACTS, "Drivethru store/"+e.getKey());
 			run.withOwnUser(w-> {
-				w.editJsonIfChange(page, res, "Automatic Update from store", AAPIEditContentmodel.JSONDATA);
+				w.editJsonIfChange(page, res, "Automatic Update from store", EditContentmodel.JSONDATA);
 			});
 		}
 		run.withOwnUser(w-> {
 			w.editIfChange(
-				PageRef.of(NS.FACTS, "Drivethru store"),
+				MWTitle.of(NS.FACTS, "Drivethru store"),
 				"{{Bot created|VirenerusBot#Drivethru Retriever}}[[Category:Facts owned by bots]]",
 				"Automatic Update from store"
 			);

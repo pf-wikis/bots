@@ -6,21 +6,16 @@ import java.time.Year;
 import java.time.YearMonth;
 import java.time.temporal.Temporal;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.google.common.collect.Lists;
 
-import io.github.pfwikis.bots.common.api.model.PageRef;
-import io.github.pfwikis.bots.facts.model.SFactType;
-import io.github.pfwikis.bots.facts.model.SMWPropertyType;
-import io.github.pfwikis.bots.utils.MWJsonHelper;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageTitle;
 import tools.jackson.core.JacksonException;
 import tools.jackson.core.JsonParser;
 import tools.jackson.databind.BeanProperty;
@@ -44,97 +39,14 @@ public class SemanticAsk {
 	@Data
 	public static class Result<T> {
 		@JsonProperty("fulltext")
-		@JsonDeserialize(using = PageRef.FromString.class)
-		private PageRef page;
+		@JsonDeserialize
+		private PageTitle page;
         private String fullurl;
         private int namespace;
         @JsonDeserialize(using = PrintoutsDeserializer.class)
         private T printouts;
         private String exists;
-
-		public PageRef toPage() {
-			return PageRef.of(page.getTitle().withoutHash());
-		}
 	}
-	/*
-	@Data
-	public static class Printouts {
-		@JsonProperty("Website")
-		private String website;
-		@JsonProperty("Has type")
-		private SMWPropertyType hasType;
-		@JsonProperty("Has fact type")
-		private SFactType<?> hasFactType;
-		@JsonProperty("Has fact display format")
-		private String hasFactDisplayFormat;
-		@JsonProperty("Has fact note")
-		private String hasFactNote;
-		@JsonProperty("Suggest values from")
-		private String suggestValuesFrom;
-		@JsonProperty("Has infobox label")
-		private String hasInfoboxLabel;
-		@JsonProperty("Name")
-		private String name;
-		@JsonProperty("Represented by page")
-		private Result<?> representedByPage;
-		@JsonProperty("Release year")
-		private String releaseYear;
-		@JsonProperty("On page")
-		private String onPage;
-		@JsonProperty("To page")
-		private String toPage;
-		@JsonProperty("Artist")
-		private List<Result<Printouts>> artists = Collections.emptyList();
-		@JsonProperty("Author")
-		private List<Result<Printouts>> authors = Collections.emptyList();
-		@JsonProperty("Author all")
-		private List<Result<Printouts>> allAuthors = Collections.emptyList();
-		@JsonProperty("Primary author")
-		private List<Result<Printouts>> primaryAuthors = Collections.emptyList();
-		@JsonProperty("Author ordered")
-		private List<Ordered> authorsOrdered = Collections.emptyList();
-		@JsonProperty("Primary author ordered")
-		private List<Ordered> primaryAuthorsOrdered = Collections.emptyList();
-		@JsonProperty("Full title")
-		private String fullTitle;
-		@JsonProperty("Isbn")
-		private String isbn;
-		@JsonProperty("Publisher")
-		private List<Result<Printouts>> publisher = Collections.emptyList();
-		@JsonProperty("Is subsection")
-		@JsonDeserialize(converter = MWJsonHelper.BooleanConverter.class)
-		private Boolean isSubsection;
-		@JsonProperty("Disable autocomplete")
-		@JsonDeserialize(converter = MWJsonHelper.BooleanConverter.class)
-		private Boolean disableAutocomplete;
-		@JsonProperty("Created from")
-		private Result<Printouts> createdFrom;
-		private List<JsonNode> value = Collections.emptyList();
-		
-		@JsonProperty("Web author")
-		private String webAuthor;
-		@JsonProperty("Web date")
-		private String webDate;
-		@JsonProperty("Web url")
-		private String webUrl;
-		@JsonProperty("Page")
-		private Result<Printouts> page;
-	}
-	
-	@Data
-	public static class Ordered implements Comparable<Ordered> {
-		@JsonProperty("Author")
-		private Labeled<Result<Printouts>> author;
-		@JsonProperty("Primary author")
-		private Labeled<Result<Printouts>> primaryAuthor;
-		@JsonProperty("Order")
-		private Labeled<Integer> order;
-		
-		@Override
-		public int compareTo(Ordered o) {
-			return Objects.compare(order.getValue(), o.order.getValue(), Integer::compare);
-		}
-	}*/
 	
 	@Data
 	@AllArgsConstructor

@@ -3,35 +3,35 @@ package io.github.pfwikis.bots.common;
 import java.time.Duration;
 import java.util.concurrent.Callable;
 
-import io.github.pfwikis.bots.common.api.model.PageRef;
 import io.github.pfwikis.bots.utils.SimpleCache;
 import io.github.pfwikis.bots.utils.SimpleCache.CacheId;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
+import online.hegner.mwapigen.ttrpghistory.Site;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWRef;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageId;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageRef;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageTitle;
 
 @Getter
 @RequiredArgsConstructor
 public enum Wiki {
 	PF(
-		"https://pathfinderwiki.com",
 		"Pathfinder",
 		"pf",
-		"https://pathfinderwiki.com/w/api.php"
+		Site.PF
 	),
 	SF(
-		"https://starfinderwiki.com",
 		"Starfinder",
 		"sf",
-		"https://starfinderwiki.com/w/api.php"
+		Site.SF
 	);
 	
-	private final String url;
 	private final String name;
 	private final String code;
-	private final String apiURL;
-	@Getter(lazy = true)
-	private final String wikiNamespace = name+"Wiki";
+	private final Site site;
 	private String masterAccount = "VirenerusBot";
 	@Setter
 	private WikiAPI sharedApi;
@@ -45,14 +45,14 @@ public enum Wiki {
 	}
 	
 	@SuppressWarnings("unchecked")
-	public synchronized <T> T cache(CacheId cacheId, PageRef key, Callable<T> calc) {
+	public synchronized <T> T cache(CacheId cacheId, MWRef key, Callable<T> calc) {
 		T result = null;
-		if(key.hasId())
-			result = (T) cache.cache(cacheId, Integer.toString(key.getId()), calc);
+		if(key instanceof PageId id)
+			result = (T) cache.cache(cacheId, Integer.toString(id.getId()), calc);
+		if(result == null && key instanceof MWTitle t)
+			result = (T) cache.cache(cacheId, t.toFullTitle(), calc);
 		if(result != null)
-			cache.store(cacheId, key.getTitle().toFullTitle(), result);
-		else
-			result = (T) cache.cache(cacheId, key.getTitle().toFullTitle(), calc);
+			storeInCache(cacheId, key, result);
 		return result;
 	}
 	
@@ -60,9 +60,10 @@ public enum Wiki {
 		cache.store(cacheId, key, value);
 	}
 	
-	public synchronized void storeInCache(CacheId cacheId, PageRef key, Object value) {
-		if(key.hasId())
-			cache.store(cacheId, Integer.toString(key.getId()), value);
-		cache.store(cacheId, key.getTitle().toFullTitle(), value);
+	public synchronized void storeInCache(CacheId cacheId, MWRef key, Object value) {
+		if(key instanceof PageId id)
+			cache.store(cacheId, Integer.toString(id.getId()), value);
+		if(key instanceof MWTitle t)
+			cache.store(cacheId, t.toFullTitle(), value);
 	}
 }

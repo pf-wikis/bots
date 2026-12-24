@@ -82,7 +82,7 @@ public class Discord implements Closeable {
 	}
 	
 	public static String wikiLink(Wiki wiki, String linkText, String wikiRelativeURL) {
-		return MarkdownUtil.maskedLink(linkText, StringUtils.prependIfMissing(wikiRelativeURL.replace(' ', '_'), wiki.getUrl()));
+		return MarkdownUtil.maskedLink(linkText, StringUtils.prependIfMissing(wikiRelativeURL.replace(' ', '_'), wiki.getSite().getBaseURL()));
 	}
 
 	public void reportException(Bot<?> bot, Exception e) {

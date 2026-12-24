@@ -10,14 +10,13 @@ import com.beust.jcommander.Parameters;
 import com.google.common.collect.HashMultiset;
 import com.google.common.collect.Multiset.Entry;
 
-import io.github.pfwikis.bots.common.api.generated.params.NS;
-import io.github.pfwikis.bots.common.api.model.PageRef;
 import io.github.pfwikis.bots.common.bots.RunContext;
 import io.github.pfwikis.bots.common.bots.ScatteredRunnableBot;
 import io.github.pfwikis.bots.common.bots.SimpleBot;
 import lombok.extern.slf4j.Slf4j;
+import online.hegner.mwapigen.ttrpghistory.common.NS;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
 import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.node.NumericNode;
 import tools.jackson.databind.node.ObjectNode;
 import tools.jackson.databind.node.StringNode;
 import tools.jackson.databind.node.ValueNode;
@@ -88,7 +87,7 @@ public class PropertyStatistics extends SimpleBot implements ScatteredRunnableBo
 					.append("</td></tr>");
 			}
 			sb.append("\n</table>");
-			run.getWiki().editIfChange(PageRef.of("User:VirenerusBot/Statistics/"+name), sb.toString(), "Update property statistics");
+			run.getWiki().editIfChange(MWTitle.of(NS.USER, "VirenerusBot/Statistics/"+name), sb.toString(), "Update property statistics");
 		}
 	}
 	

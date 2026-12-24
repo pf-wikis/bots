@@ -1,11 +1,11 @@
 package io.github.pfwikis.bots.common.bots;
 
-import io.github.pfwikis.bots.common.api.model.PageRef;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.With;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageRef;
 
 @Data
 @With

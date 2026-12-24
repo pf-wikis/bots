@@ -10,14 +10,13 @@ import org.apache.commons.lang3.StringUtils;
 import com.beust.jcommander.Parameters;
 
 import io.github.pfwikis.bots.common.Discord;
-import io.github.pfwikis.bots.common.api.generated.params.NS;
-import io.github.pfwikis.bots.common.api.model.PageRef;
-import io.github.pfwikis.bots.common.api.model.PageTitle;
-import io.github.pfwikis.bots.common.api.responses.SemanticAsk.Result;
 import io.github.pfwikis.bots.common.bots.RunContext;
 import io.github.pfwikis.bots.common.bots.SimpleBot;
+import io.github.pfwikis.bots.utils.WikitextHelper;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
+import online.hegner.mwapigen.ttrpghistory.common.NS;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageRefFull;
 
 @Slf4j
 @Parameters
@@ -40,12 +39,12 @@ public class AssistantTaskGiver extends SimpleBot {
 			.distinct()
 			.collect(Collectors.toSet());
 		
-		List<PageRef> res = new ArrayList<>();
+		List<PageRefFull> res = new ArrayList<>();
 		for(var errorCat : cats) {
-			log.info("Retrieving pages in {}", errorCat.toPageTitle());
+			log.info("Retrieving pages in {}", errorCat.toFullTitle());
 			res.addAll(run.getWiki().getPagesInCategory(errorCat));
 		}
-		res.removeIf(r->r.getTitle().getNs().equals(NS.USER));
+		res.removeIf(r->r.toTitle().getNs().equals(NS.USER));
 		res = res.stream().distinct().toList();
 		if(res.isEmpty()) {
 			return;
@@ -60,14 +59,14 @@ public class AssistantTaskGiver extends SimpleBot {
 			errors.retainAll(run.getWiki().getCategories(p));
 			sb
 				.append("* ")
-				.append(Discord.wikiLink(run.getServer(), p.toString(), p.getTitle().toWikiLink(run.getWiki())))
+				.append(Discord.wikiLink(run.getServer(), p.toString(), p.toLink()))
 				.append(" for ");
 			if(errors.isEmpty()) {
 				sb.append("an uncategorized error, please check the page");
 			}
 			else {
 				sb.append(errors.stream()
-						.map(c->c.getTitle().getName())
+						.map(c->c.getName())
 						.map(c->StringUtils.removeStart(c, "Pages "))
 						.map(c->StringUtils.removeStart(c, "with "))
 						.collect(Collectors.joining(", ")));

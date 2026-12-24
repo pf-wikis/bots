@@ -1,13 +1,14 @@
 package io.github.pfwikis.bots.common.api.responses;
 
-import io.github.pfwikis.bots.common.api.model.AnyJson;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import online.hegner.mwapigen.ttrpghistory.common.AnyJson;
+import online.hegner.mwapigen.ttrpghistory.common.ApiResponse;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
-public class UserByMail extends AnyJson implements IResponse<UserByMail> {
+public class UserByMail extends AnyJson implements ApiResponse {
 	private boolean found;
-	private int id;
+	private long id;
 	private String name;
 }

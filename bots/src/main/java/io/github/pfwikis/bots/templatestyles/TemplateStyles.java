@@ -13,12 +13,12 @@ import org.apache.commons.io.FileUtils;
 import com.beust.jcommander.Parameters;
 
 import io.github.pfwikis.bots.common.Wiki;
-import io.github.pfwikis.bots.common.api.generated.params.NS;
-import io.github.pfwikis.bots.common.api.model.PageRef;
-import io.github.pfwikis.bots.common.api.model.PageTitle;
 import io.github.pfwikis.bots.common.bots.RunContext;
 import io.github.pfwikis.bots.common.bots.SimpleBot;
 import lombok.extern.slf4j.Slf4j;
+import online.hegner.mwapigen.ttrpghistory.common.NS;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageRef;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageTitle;
 
 @Slf4j
 @Parameters
@@ -40,7 +40,7 @@ public class TemplateStyles extends SimpleBot {
 			.stream()
 			.map(p-> new Entry(
 				p,
-				toCssName(p.getTitle())
+				toCssName(p.toTitle())
 			))
 			.toList();
 		
@@ -55,7 +55,7 @@ public class TemplateStyles extends SimpleBot {
 		//collect files we want to regenerate
 		var toRegenerate = new HashSet<Entry>();
 		if(ctx.getPage() != null) {
-			toRegenerate.add(new Entry(ctx.getPage(), toCssName(ctx.getPage().getTitle())));
+			toRegenerate.add(new Entry(ctx.getPage(), toCssName(ctx.getPage().toTitle(run.getWiki()))));
 		}
 		else {
 			toRegenerate.addAll(styles);
@@ -107,7 +107,7 @@ public class TemplateStyles extends SimpleBot {
 				.start().waitFor();
 			FileUtils.deleteQuietly(in);
 			if(status != 0) {
-				reportException("Failed to compile less from %s/wiki/%s with status %s".formatted(run.getServer().getUrl(), source, status));
+				reportException("Failed to compile less from %s/wiki/%s with status %s".formatted(run.getServer().getSite().getBaseURL(), source, status));
 				FileUtils.deleteQuietly(out);
 				return null;
 			}

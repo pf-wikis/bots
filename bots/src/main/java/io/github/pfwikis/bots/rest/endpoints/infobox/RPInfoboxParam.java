@@ -1,13 +1,13 @@
 package io.github.pfwikis.bots.rest.endpoints.infobox;
 
-import io.github.pfwikis.bots.common.api.generated.params.NS;
-import io.github.pfwikis.bots.common.api.model.PageTitle;
 import io.github.pfwikis.bots.common.api.responses.SemanticSubject;
 import lombok.Data;
+import online.hegner.mwapigen.ttrpghistory.common.NS;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
 
 @Data
 public class RPInfoboxParam {
-	private PageTitle factsPage;
+	private MWTitle factsPage;
 	private SemanticSubject.Container semanticSubject;
 
 	public boolean validate() {

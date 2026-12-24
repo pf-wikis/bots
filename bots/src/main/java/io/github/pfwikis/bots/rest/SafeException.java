@@ -1,7 +1,7 @@
 package io.github.pfwikis.bots.rest;
 
-import io.github.pfwikis.bots.common.api.model.PageTitle;
 import lombok.Getter;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageTitle;
 
 @Getter
 public class SafeException extends RuntimeException {

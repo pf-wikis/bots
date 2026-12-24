@@ -8,18 +8,16 @@ import java.util.stream.Collectors;
 
 import com.google.common.collect.Lists;
 
-import io.github.pfwikis.bots.common.api.generated.params.NS;
-import io.github.pfwikis.bots.common.api.model.PageTitle;
 import io.github.pfwikis.bots.facts.SFactsProperties;
 import io.github.pfwikis.bots.facts.model.SPropertyGroup.SPropertyGroupBuilder;
 import io.github.pfwikis.bots.utils.Jackson;
 import lombok.Getter;
-import lombok.NonNull;
 import lombok.Setter;
 import lombok.Value;
-import lombok.With;
 import lombok.experimental.Accessors;
 import lombok.experimental.Tolerate;
+import online.hegner.mwapigen.ttrpghistory.common.NS;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.node.ObjectNode;
 
@@ -28,8 +26,8 @@ public class SConcept {
 	
 	String name;
 	String pluralName;
-	PageTitle primaryFactType;
-	List<PageTitle> allFactTypes;
+	MWTitle primaryFactType;
+	List<MWTitle> allFactTypes;
 	List<SConcept> merges;
 	List<SPropertyGroup> propertyGroups;
 	List<SConcept> subConcepts;
@@ -84,19 +82,19 @@ public class SConcept {
 			var gens = new ArrayList<SProperty<?>>();
 			var builtSubConcepts = new ArrayList<SConcept>();
 			
-			PageTitle primFactType = null;
-			List<PageTitle> factTypes = new ArrayList<>();
+			MWTitle primFactType = null;
+			List<MWTitle> factTypes = new ArrayList<>();
 			if(parent != null) {
-				primFactType = PageTitle.of(NS.TEMPLATE, parent.getPrimaryFactType().getName()+"/"+name);
+				primFactType = MWTitle.of(NS.TEMPLATE, parent.getPrimaryFactType().getName()+"/"+name);
 				for(var p:parent.getAllFactTypes()) {
-					factTypes.add(PageTitle.of(NS.TEMPLATE, p.getName()+"/"+name));
+					factTypes.add(MWTitle.of(NS.TEMPLATE, p.getName()+"/"+name));
 					for(var m:merges) {
-						factTypes.add(PageTitle.of(NS.TEMPLATE, p.getName()+"/"+m.getName()));
+						factTypes.add(MWTitle.of(NS.TEMPLATE, p.getName()+"/"+m.getName()));
 					}
 				}
 			}
 			else {
-				primFactType = PageTitle.of(NS.TEMPLATE, "Facts/"+name);
+				primFactType = MWTitle.of(NS.TEMPLATE, "Facts/"+name);
 				factTypes.add(primFactType);
 				for(var m:merges) {
 					factTypes.add(m.getPrimaryFactType());
@@ -115,7 +113,7 @@ public class SConcept {
 				gens
 			);
 			
-			gens.add(SFactsProperties.Fact_type.withGenerateWikitext(c.getAllFactTypes().stream().map(PageTitle::toString).collect(Collectors.joining(";"))));
+			gens.add(SFactsProperties.Fact_type.withGenerateWikitext(c.getAllFactTypes().stream().map(MWTitle::toString).collect(Collectors.joining(";"))));
 			for(var propG:propertyGroups) {
 				for(var prop:propG.getProperties())
 					gens.addAll(prop.generateProperties(c, parent));

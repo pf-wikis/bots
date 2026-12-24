@@ -14,8 +14,8 @@ import org.apache.commons.lang3.tuple.Pair;
 
 import com.google.common.collect.Lists;
 
-import io.github.pfwikis.bots.common.api.model.PageTitle;
 import io.github.pfwikis.bots.common.api.responses.SemanticSubject;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageTitle;
 
 public class SFactTypes {
 	public static final SFactType<String> STRING = new SFactType<>(

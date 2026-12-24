@@ -14,64 +14,66 @@ import com.google.common.collect.Lists;
 
 import io.github.pfwikis.bots.common.api.MWApi;
 import io.github.pfwikis.bots.common.api.MWApiCache;
-import io.github.pfwikis.bots.common.api.generated.AAPIAsk;
-import io.github.pfwikis.bots.common.api.generated.AAPIDelete;
-import io.github.pfwikis.bots.common.api.generated.AAPIParse;
-import io.github.pfwikis.bots.common.api.generated.AAPIProtect;
-import io.github.pfwikis.bots.common.api.generated.AAPIQuery;
-import io.github.pfwikis.bots.common.api.generated.AAPIQueryAllpages;
-import io.github.pfwikis.bots.common.api.generated.AAPIQueryAllusers;
-import io.github.pfwikis.bots.common.api.generated.AAPIQueryCategories;
-import io.github.pfwikis.bots.common.api.generated.AAPIQueryCategorymembers;
-import io.github.pfwikis.bots.common.api.generated.AAPIQueryImageusage;
-import io.github.pfwikis.bots.common.api.generated.AAPIQueryInfo;
-import io.github.pfwikis.bots.common.api.generated.AAPIQueryLinkshere;
-import io.github.pfwikis.bots.common.api.generated.AAPIQueryLogevents;
-import io.github.pfwikis.bots.common.api.generated.AAPIQueryQuerypage;
-import io.github.pfwikis.bots.common.api.generated.AAPIQueryRecentchanges;
-import io.github.pfwikis.bots.common.api.generated.AAPIQueryTranscludedin;
-import io.github.pfwikis.bots.common.api.generated.AAPIUpload;
-import io.github.pfwikis.bots.common.api.generated.AAPIUserbymail;
-import io.github.pfwikis.bots.common.api.generated.AAPIUserrights;
-import io.github.pfwikis.bots.common.api.generated.params.AAPIAskApi_version;
-import io.github.pfwikis.bots.common.api.generated.params.AAPIEditContentmodel;
-import io.github.pfwikis.bots.common.api.generated.params.AAPIQueryCategorymembersProp;
-import io.github.pfwikis.bots.common.api.generated.params.AAPIQueryInfoProp;
-import io.github.pfwikis.bots.common.api.generated.params.AAPIQueryLogeventsProp;
-import io.github.pfwikis.bots.common.api.generated.params.AAPIQueryLogeventsType;
-import io.github.pfwikis.bots.common.api.generated.params.AAPIQueryQuerypagePage;
-import io.github.pfwikis.bots.common.api.generated.params.AAPIQueryRecentchangesProp;
-import io.github.pfwikis.bots.common.api.generated.params.AAPIQueryRecentchangesShow;
-import io.github.pfwikis.bots.common.api.generated.params.AAPIQueryRecentchangesType;
-import io.github.pfwikis.bots.common.api.generated.params.NS;
-import io.github.pfwikis.bots.common.api.generated.params.UserGroup;
-import io.github.pfwikis.bots.common.api.model.AAPIExceptions.AAPIMissingPageException;
-import io.github.pfwikis.bots.common.api.model.ContainsPageRef;
-import io.github.pfwikis.bots.common.api.model.PageRef;
-import io.github.pfwikis.bots.common.api.model.PageTitle;
-import io.github.pfwikis.bots.common.api.responses.DeleteResponse;
-import io.github.pfwikis.bots.common.api.responses.ParseResponse;
-import io.github.pfwikis.bots.common.api.responses.QueryResponse;
-import io.github.pfwikis.bots.common.api.responses.QueryResponse.Category;
-import io.github.pfwikis.bots.common.api.responses.QueryResponse.LogEvent;
-import io.github.pfwikis.bots.common.api.responses.QueryResponse.MWUser;
-import io.github.pfwikis.bots.common.api.responses.QueryResponse.QRPage;
-import io.github.pfwikis.bots.common.api.responses.QueryResponse.RecentChange;
-import io.github.pfwikis.bots.common.api.responses.QueryResponse.ResponsePageRef;
 import io.github.pfwikis.bots.common.api.responses.SemanticAsk;
 import io.github.pfwikis.bots.common.api.responses.SemanticAsk.Result;
-import io.github.pfwikis.bots.common.api.responses.UploadResponse;
 import io.github.pfwikis.bots.common.api.responses.UserByMail;
-import io.github.pfwikis.bots.common.api.responses.UserrightsResponse;
 import io.github.pfwikis.bots.utils.Jackson;
 import io.github.pfwikis.bots.utils.SimpleCache.CacheId;
 import lombok.Getter;
+import lombok.experimental.Delegate;
 import lombok.extern.slf4j.Slf4j;
+import online.hegner.mwapigen.ttrpghistory.action.modules.Ask;
+import online.hegner.mwapigen.ttrpghistory.action.modules.Delete;
+import online.hegner.mwapigen.ttrpghistory.action.modules.Parse;
+import online.hegner.mwapigen.ttrpghistory.action.modules.Protect;
+import online.hegner.mwapigen.ttrpghistory.action.modules.Query;
+import online.hegner.mwapigen.ttrpghistory.action.modules.QueryAllpages;
+import online.hegner.mwapigen.ttrpghistory.action.modules.QueryAllusers;
+import online.hegner.mwapigen.ttrpghistory.action.modules.QueryCategories;
+import online.hegner.mwapigen.ttrpghistory.action.modules.QueryCategorymembers;
+import online.hegner.mwapigen.ttrpghistory.action.modules.QueryImageusage;
+import online.hegner.mwapigen.ttrpghistory.action.modules.QueryInfo;
+import online.hegner.mwapigen.ttrpghistory.action.modules.QueryLinkshere;
+import online.hegner.mwapigen.ttrpghistory.action.modules.QueryLogevents;
+import online.hegner.mwapigen.ttrpghistory.action.modules.QueryQuerypage;
+import online.hegner.mwapigen.ttrpghistory.action.modules.QueryRecentchanges;
+import online.hegner.mwapigen.ttrpghistory.action.modules.QueryTranscludedin;
+import online.hegner.mwapigen.ttrpghistory.action.modules.Upload;
+import online.hegner.mwapigen.ttrpghistory.action.modules.Userbymail;
+import online.hegner.mwapigen.ttrpghistory.action.modules.Userrights;
+import online.hegner.mwapigen.ttrpghistory.action.parameters.AskApi_version;
+import online.hegner.mwapigen.ttrpghistory.action.parameters.EditContentmodel;
+import online.hegner.mwapigen.ttrpghistory.action.parameters.QueryCategorymembersProp;
+import online.hegner.mwapigen.ttrpghistory.action.parameters.QueryInfoProp;
+import online.hegner.mwapigen.ttrpghistory.action.parameters.QueryLogeventsProp;
+import online.hegner.mwapigen.ttrpghistory.action.parameters.QueryLogeventsType;
+import online.hegner.mwapigen.ttrpghistory.action.parameters.QueryQuerypagePage;
+import online.hegner.mwapigen.ttrpghistory.action.parameters.QueryRecentchangesProp;
+import online.hegner.mwapigen.ttrpghistory.action.parameters.QueryRecentchangesShow;
+import online.hegner.mwapigen.ttrpghistory.action.parameters.QueryRecentchangesType;
+import online.hegner.mwapigen.ttrpghistory.action.responses.Category;
+import online.hegner.mwapigen.ttrpghistory.action.responses.DeleteResponse;
+import online.hegner.mwapigen.ttrpghistory.action.responses.LogEvent;
+import online.hegner.mwapigen.ttrpghistory.action.responses.Page;
+import online.hegner.mwapigen.ttrpghistory.action.responses.ParseResponse;
+import online.hegner.mwapigen.ttrpghistory.action.responses.QueryResponse;
+import online.hegner.mwapigen.ttrpghistory.action.responses.RecentChange;
+import online.hegner.mwapigen.ttrpghistory.action.responses.UploadResponse;
+import online.hegner.mwapigen.ttrpghistory.action.responses.User;
+import online.hegner.mwapigen.ttrpghistory.action.responses.UserrightsResponse;
+import online.hegner.mwapigen.ttrpghistory.common.Exceptions.MissingPageException;
+import online.hegner.mwapigen.ttrpghistory.common.NS;
+import online.hegner.mwapigen.ttrpghistory.common.UserGroup;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWRef;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageIdResolver;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageRefFull;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageTitle;
 import tools.jackson.databind.JavaType;
 import tools.jackson.databind.JsonNode;
 
 @Slf4j
-public class WikiAPI {
+public class WikiAPI implements PageIdResolver {
 
 	public static synchronized WikiAPI create(io.github.pfwikis.bots.common.Wiki wiki, String name, String password, String antiProtectionSecret) {
 		return new WikiAPI(wiki, name, password, antiProtectionSecret);
@@ -79,6 +81,7 @@ public class WikiAPI {
 
 	@Getter
 	private io.github.pfwikis.bots.common.Wiki server;
+	@Delegate(types = {PageIdResolver.class})
 	private MWApi wiki;
 
 	private WikiAPI(io.github.pfwikis.bots.common.Wiki wiki, String name, String password, String antiProtectionSecret) {
@@ -86,126 +89,122 @@ public class WikiAPI {
 		this.wiki = MWApiCache.get(wiki, name, password, antiProtectionSecret);
 	}
 	
-	public boolean editIfChange(ContainsPageRef page, String content, String reason) {
+	public boolean editIfChange(MWRef page, String content, String reason) {
 		content = content.trim()+"\n";
 		String oldText;
 		try {
 			oldText = wiki.getWikitext(page);
 			if(oldText != null) oldText = oldText.trim()+"\n";
-		} catch(AAPIMissingPageException e) {
+		} catch(MissingPageException e) {
 			oldText = "";
 		}
 
 		if(!content.equals(oldText)) {			
 			wiki.edit(page, content, reason);
-			server.storeInCache(CacheId.PAGE_EXISTS, page.toPageRef(), true);
+			server.storeInCache(CacheId.PAGE_EXISTS, page, true);
 			return true;
 		}
-		server.storeInCache(CacheId.PAGE_EXISTS, page.toPageRef(), true);
+		server.storeInCache(CacheId.PAGE_EXISTS, page, true);
 		return false;
 	}
 	
-	public boolean editJsonIfChange(ContainsPageRef page, JsonNode content, String reason, AAPIEditContentmodel contentModel) {
+	public boolean editJsonIfChange(MWRef page, JsonNode content, String reason, EditContentmodel contentModel) {
 		String old = null;
 		try {
 			var oldRaw = wiki.getWikitext(page);
 			//double conversion done to normalize
 			if(oldRaw != null) old = Jackson.JSON.writeValueAsString(Jackson.JSON.readTree(oldRaw));
-		} catch(AAPIMissingPageException e) {}
+		} catch(MissingPageException e) {}
 		var contentStr = Jackson.JSON.writeValueAsString(content);
 		
 		if(!contentStr.equals(old)) {
 			wiki.edit(page, contentStr, reason, contentModel);
-			server.storeInCache(CacheId.PAGE_EXISTS, page.toPageRef(), true);
+			server.storeInCache(CacheId.PAGE_EXISTS, page, true);
 			return true;
 		}
-		server.storeInCache(CacheId.PAGE_EXISTS, page.toPageRef(), true);
+		server.storeInCache(CacheId.PAGE_EXISTS, page, true);
 		return false;
 	}
 	
-	public void edit(ContainsPageRef page, String content, String reason) {
+	public void edit(MWRef page, String content, String reason) {
 		content = content.trim()+"\n";
 		wiki.edit(page, content, reason);
-		server.storeInCache(CacheId.PAGE_EXISTS, page.toPageRef(), true);
+		server.storeInCache(CacheId.PAGE_EXISTS, page, true);
 	}
 
-	public List<PageRef> getPagesInNamespace(NS namespace) {
-		return wiki.run(AAPIQuery.create().list(AAPIQueryAllpages.create()
+	public List<PageRefFull> getPagesInNamespace(NS namespace) {
+		return wiki.run(Query.create().list(QueryAllpages.create()
 					.namespace(namespace)
-				), QueryResponse.class).getAllpages().stream().map(QRPage::getPage).toList();
+				)).getAllpages().stream().map(Page::getPage).toList();
 	}
 	
-	public List<PageRef> getPagesInCategory(ContainsPageRef category) {
-		var resp = wiki.run(AAPIQuery
+	public List<PageRefFull> getPagesInCategory(MWRef category) {
+		var resp = wiki.run(Query
 				.create()
-				.generator(AAPIQueryCategorymembers.create(category)
-						.prop(AAPIQueryCategorymembersProp.IDS)),
-				QueryResponse.class
+				.generator(QueryCategorymembers.create(category)
+						.prop(QueryCategorymembersProp.IDS))
 		);
 		if(resp == null) {
 			return Collections.emptyList();
 		}
 		
-		return Lists.transform(resp.getPages(), QRPage::getPage);
+		return Lists.transform(resp.getPages(), Page::getPage);
 	}
 	
-	public List<QRPage> getPagesInCategory(ContainsPageRef category, NS[] namespaces) {
-		return wiki.run(AAPIQuery
+	public List<Page> getPagesInCategory(MWRef category, NS[] namespaces) {
+		return wiki.run(Query
 				.create()
-				.generator(AAPIQueryCategorymembers.create(category)
-						.prop(AAPIQueryCategorymembersProp.IDS)
-						.namespace(namespaces)),
-				QueryResponse.class
+				.generator(QueryCategorymembers.create(category)
+						.prop(QueryCategorymembersProp.IDS)
+						.namespace(namespaces))
 		).getPages();
 	}
 
-	public String getWikitext(ContainsPageRef page) throws AAPIMissingPageException {
+	public String getWikitext(MWRef page) throws MissingPageException {
 		return wiki.getWikitext(page);
 	}
 
-	public boolean exists(ContainsPageRef page) {
+	public boolean exists(MWRef page) {
 		return wiki.exists(page);
 	}
 
-	public List<PageRef> getCategories(ContainsPageRef page) {
-		var categories = wiki.getPageProperties(page, AAPIQueryCategories.create()).getCategories();
+	public List<PageTitle> getCategories(MWRef page) {
+		var categories = wiki.getPageProperties(page, QueryCategories.create()).getCategories();
 		if(categories == null) return Collections.emptyList();
 		return categories.stream().map(Category::getPage).toList();
 	}
 	
-	public List<MWUser> getAdmins() {
-		return wiki.run(AAPIQuery.create()
-			.list(AAPIQueryAllusers.create()
+	public List<User> getAdmins() {
+		return wiki.run(Query.create()
+			.list(QueryAllusers.create()
 					.group(UserGroup.SYSOP)
-			),
-			QueryResponse.class
+			)
 		).getAllusers();
 	}
 	
 	public List<LogEvent> getLogEvents(Instant end, String user) {
 		return wiki.run(
-			AAPIQuery.create()
-				.list(AAPIQueryLogevents.create()
+			Query.create()
+				.list(QueryLogevents.create()
 					.end(end)
 					.user(user)
-				),
-			QueryResponse.class
+				)
 		).getLogevents();
 	}
 	
-	public List<RecentChange> getRecentChanges(Instant changesSince, NS namespace, AAPIQueryRecentchangesShow[] show) {
-		var rc = AAPIQueryRecentchanges.create()
+	public List<RecentChange> getRecentChanges(Instant changesSince, NS namespace, QueryRecentchangesShow[] show) {
+		var rc = QueryRecentchanges.create()
 			.end(changesSince)
 			.type(
-				AAPIQueryRecentchangesType.EDIT,
-				AAPIQueryRecentchangesType.NEW
+				QueryRecentchangesType.EDIT,
+				QueryRecentchangesType.NEW
 			)
 			.prop(
-				AAPIQueryRecentchangesProp.TITLE,
-				AAPIQueryRecentchangesProp.TIMESTAMP,
-				AAPIQueryRecentchangesProp.IDS,
-				AAPIQueryRecentchangesProp.USER,
-				AAPIQueryRecentchangesProp.SIZES
+				QueryRecentchangesProp.TITLE,
+				QueryRecentchangesProp.TIMESTAMP,
+				QueryRecentchangesProp.IDS,
+				QueryRecentchangesProp.USER,
+				QueryRecentchangesProp.SIZES
 			);
 		
 		if(namespace != null) {
@@ -216,23 +215,23 @@ public class WikiAPI {
 			rc.show(show);
 		}
 		
-		return wiki.run(AAPIQuery.create().list(rc), QueryResponse.class).getRecentchanges();
+		return wiki.run(Query.create().list(rc)).getRecentchanges();
 	}
 	
-	public List<LogEvent> getRecentLogEvents(AAPIQueryLogeventsType type, Instant changesSince) {
-		var rle = AAPIQueryLogevents.create()
+	public List<LogEvent> getRecentLogEvents(QueryLogeventsType type, Instant changesSince) {
+		var rle = QueryLogevents.create()
 			.end(changesSince)
 			.prop(
-				AAPIQueryLogeventsProp.DETAILS,
-				AAPIQueryLogeventsProp.IDS,
-				AAPIQueryLogeventsProp.TIMESTAMP,
-				AAPIQueryLogeventsProp.TITLE,
-				AAPIQueryLogeventsProp.TYPE,
-				AAPIQueryLogeventsProp.USER,
-				AAPIQueryLogeventsProp.USERID
+				QueryLogeventsProp.DETAILS,
+				QueryLogeventsProp.IDS,
+				QueryLogeventsProp.TIMESTAMP,
+				QueryLogeventsProp.TITLE,
+				QueryLogeventsProp.TYPE,
+				QueryLogeventsProp.USER,
+				QueryLogeventsProp.USERID
 			)
 			.type(type);
-		return wiki.run(AAPIQuery.create().list(rle), QueryResponse.class).getLogevents();
+		return wiki.run(Query.create().list(rle)).getLogevents();
 	}
 	
 	private static final Map<Class<?>, JavaType> PRINTOUT_TYPES = new HashMap<>();
@@ -252,8 +251,8 @@ public class WikiAPI {
 		
 		while(offset != null) {
 			var resp = wiki.<SemanticAsk.Query<T>>complexRun(
-					AAPIAsk.create(query+"|limit="+limit+"|offset="+offset)
-						.api_version(AAPIAskApi_version.V_3),
+					Ask.create(query+"|limit="+limit+"|offset="+offset)
+						.api_version(AskApi_version.V_3),
 					"query",
 					printoutType(printoutType)
 			);
@@ -266,8 +265,8 @@ public class WikiAPI {
 	
 	public <T> List<Result<T>> semanticAsk(Class<T> printoutType, String query, int limit) {
 		var resp = wiki.<SemanticAsk.Query<T>>complexRun(
-				AAPIAsk.create(query+"|limit="+limit)
-					.api_version(AAPIAskApi_version.V_3),
+				Ask.create(query+"|limit="+limit)
+					.api_version(AskApi_version.V_3),
 				"query",
 				printoutType(printoutType)
 		);
@@ -276,56 +275,51 @@ public class WikiAPI {
 	}
 
 	public ParseResponse getHTML(long revid) {
-		return wiki.run(AAPIParse.create()
+		return wiki.run(Parse.create()
 				.oldid(revid)
 				.disablelimitreport(true)
 				.disableeditsection(true)
-				.disabletoc(true),
-				ParseResponse.class
+				.disabletoc(true)
 			);
 	}
 	
-	public ParseResponse getHTML(ContainsPageRef page) {
-		return wiki.run(AAPIParse.create()
+	public ParseResponse getHTML(MWRef page) {
+		return wiki.run(Parse.create()
 			.page(page)
 			.disablelimitreport(true)
 			.disableeditsection(true)
-			.disabletoc(true),
-			
-			ParseResponse.class
+			.disabletoc(true)
 		);
 	}
 
-	public void upload(String url, ContainsPageRef title, String desc, String summary) throws IOException {
-		wiki.run(AAPIUpload.create()
+	public void upload(String url, MWRef title, String desc, String summary) throws IOException {
+		wiki.run(Upload.create()
 			.url(url)
-			.filename(title.toPageTitle().getName())
+			.filename(title.toMWTitle(wiki).getName())
 			.text(desc)
-			.comment(summary),
-			UploadResponse.class);
+			.comment(summary));
 	}
 	
 	private record Series2CategoryPrintouts(Result<?> series, Result<?> category) {}
-	public Map<PageTitle, PageTitle> getSeries2Category() {
+	public Map<MWTitle, MWTitle> getSeries2Category() {
 		return server
 			.cache(CacheId.SERIES_2_CATEGORY, "", () -> {
 				var res = semanticAsk(Series2CategoryPrintouts.class, "[[Fact type::Template:Facts/Series]][[Member category::+]]|?Represented by page=series|?Member category=category");
-				var b = ImmutableMap.<PageTitle, PageTitle>builder();
+				var b = ImmutableMap.<MWTitle, MWTitle>builder();
 				for(var r:res) {
 					b.put(
-							r.getPrintouts().series().getPage().getTitle(),
-							r.getPrintouts().category().getPage().getTitle()
+							r.getPrintouts().series().getPage(),
+							r.getPrintouts().category().getPage()
 					);
 				}
 				return b.build();
 			});
 	}
 	
-	public List<ResponsePageRef> getPagesTranscluding(ContainsPageRef template) {
-		return wiki.run(AAPIQuery.create()
-				.prop(AAPIQueryTranscludedin.create())
-				.titles(template),
-			QueryResponse.class
+	public List<Page> getPagesTranscluding(MWRef template) {
+		return wiki.run(Query.create()
+				.prop(QueryTranscludedin.create())
+				.titles(template)
 		).getPages()
 			.stream()
 			.flatMap(p->p.getTranscludedin()==null
@@ -335,80 +329,74 @@ public class WikiAPI {
 			.toList();
 	}
 	
-	public boolean isProtected(ContainsPageRef page) {
-		var p = wiki.run(AAPIQuery.create()
+	public boolean isProtected(MWRef page) {
+		var p = wiki.run(Query.create()
 				.titles(page)
-				.prop(AAPIQueryInfo.create()
-					.prop(AAPIQueryInfoProp.PROTECTION)
-				),
-				QueryResponse.class
+				.prop(QueryInfo.create()
+					.prop(QueryInfoProp.PROTECTION)
+				)
 			)
 			.getPages().getFirst();
 		
 		return p.getProtection() != null && !p.getProtection().isEmpty();
 	}
 
-	public void protect(ContainsPageRef page, String protections, String reason) {
-		wiki.run(AAPIProtect.create(page, protections)
-				.reason(wiki.getBotname()+": "+reason),
-				QueryResponse.class
+	public void protect(MWRef page, String protections, String reason) {
+		wiki.run(Protect.create(page, protections)
+				.reason(wiki.getBotname()+": "+reason)
 			);
 	}
 
-	public List<QRPage> getAllRedirects() {
-		return wiki.run(AAPIQuery.create()
-				.list(AAPIQueryQuerypage.create(AAPIQueryQuerypagePage.LISTREDIRECTS)),
-			QueryResponse.class
+	public List<Page> getAllRedirects() {
+		return wiki.run(Query.create()
+				.list(QueryQuerypage.create(QueryQuerypagePage.LISTREDIRECTS))
 		).getQuerypage().getResults();
 	}
 	
-	public List<PageRef> getImageUsage(ContainsPageRef page) {
-		if(!page.toPageTitle().getNs().equals(NS.FILE))
+	public List<PageRefFull> getImageUsage(MWRef page) {
+		if(!page.toMWTitle(wiki).getNs().equals(NS.FILE))
 			return Collections.emptyList();
 		
-		return wiki.run(AAPIQuery.create()
-				.list(AAPIQueryImageusage.create(page)),
-			QueryResponse.class
+		return wiki.run(Query.create()
+				.list(QueryImageusage.create(page))
 		).getImageusage().stream().map(p->p.getPage()).toList();
 	}
 	
-	public List<PageRef> getPagesLinkingTo(ContainsPageRef page) {
-		return wiki.run(AAPIQuery.create()
-					.prop(AAPIQueryLinkshere.create())
-					.titles(page),
-				QueryResponse.class
+	public List<PageRefFull> getPagesLinkingTo(MWRef page) {
+		return wiki.run(Query.create()
+					.prop(QueryLinkshere.create())
+					.titles(page)
 			).getPages()
 			.stream()
 			.flatMap(p->p.getLinkshere()==null
 				?Stream.empty()
 				:p.getLinkshere().stream()
 			)
-			.map(p->p.toPageRef())
+			.map(p->p.getPage())
 			.toList();
 	}
 
-	public void delete(ContainsPageRef page, String reason) {
-		wiki.run(AAPIDelete.create(page)
-			.reason(wiki.getBotname()+": "+reason),
-			DeleteResponse.class
+	public void delete(MWRef page, String reason) {
+		wiki.run(Delete.create(page)
+			.reason(wiki.getBotname()+": "+reason)
 		);
-		server.storeInCache(CacheId.PAGE_EXISTS, page.toPageRef(), false);
+		server.storeInCache(CacheId.PAGE_EXISTS, page, false);
 	}
 	
-	public List<PageRef> getSubPages(ContainsPageRef page) {
-		return wiki.run(AAPIQuery.create()
-			.list(AAPIQueryAllpages.create()
-				.namespace(page.toPageTitle().getNs())
-				.prefix(page.toPageTitle().getName()+"/")
-			),
-			QueryResponse.class
+	public List<PageRefFull> getSubPages(MWRef page) {
+		var t = page.toMWTitle(wiki);
+		return wiki.run(Query.create()
+			.list(QueryAllpages.create()
+				.namespace(t.getNs())
+				.prefix(t.getName()+"/")
+			)
 		).getAllpages().stream().map(p->p.getPage()).toList();
 	}
 
-	public MWUser getUserByEmail(String email) {
-		var res = wiki.run(AAPIUserbymail.create(email), UserByMail.class);
+	public User getUserByEmail(String email) {
+		var res = wiki.run(Userbymail.create(email), UserByMail.class);
 		if(res.isFound()) {
-			var u = new MWUser();
+			var u = new User();
 			u.setName(res.getName());
 			u.setUserid(res.getId());
 			return u;
@@ -416,27 +404,24 @@ public class WikiAPI {
 		return null;
 	}
 
-	public List<MWUser> getUsersInGroup(UserGroup group) {
-		return wiki.run(AAPIQuery
+	public List<User> getUsersInGroup(UserGroup group) {
+		return wiki.run(Query
 			.create()
-			.list(AAPIQueryAllusers.create()
+			.list(QueryAllusers.create()
 				.group(group)
-			),
-		QueryResponse.class).getAllusers();
+			)).getAllusers();
 	}
 
-	public void removeGroupFromUser(MWUser u, UserGroup group) {
-		wiki.run(AAPIUserrights.create()
+	public void removeGroupFromUser(User u, UserGroup group) {
+		wiki.run(Userrights.create()
 			.user(u.getName())
-			.remove(group),
-			UserrightsResponse.class);
+			.remove(group));
 	}
 	
-	public void addGroupToUser(MWUser u, UserGroup group) {
-		wiki.run(AAPIUserrights.create()
+	public void addGroupToUser(User u, UserGroup group) {
+		wiki.run(Userrights.create()
 			.user(u.getName())
-			.add(group),
-			UserrightsResponse.class);
+			.add(group));
 	}
 	
 	/*

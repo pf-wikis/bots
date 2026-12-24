@@ -7,12 +7,12 @@ import java.util.stream.Collectors;
 import com.beust.jcommander.Parameters;
 
 import io.github.pfwikis.bots.Runner;
-import io.github.pfwikis.bots.common.api.generated.params.NS;
-import io.github.pfwikis.bots.common.api.model.PageRef;
 import io.github.pfwikis.bots.common.bots.Bot;
 import io.github.pfwikis.bots.common.bots.RunContext;
 import io.github.pfwikis.bots.common.bots.SimpleBot;
 import lombok.extern.slf4j.Slf4j;
+import online.hegner.mwapigen.ttrpghistory.common.NS;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
 
 @Slf4j
 @Parameters
@@ -68,7 +68,7 @@ public class Meta extends SimpleBot {
 			sb.append(userPage);
 		}
 		
-		run.getWiki().editIfChange(PageRef.of(NS.USER, botName), sb.toString(), "Automatic update of documentation");
+		run.getWiki().editIfChange(MWTitle.of(NS.USER, botName), sb.toString(), "Automatic update of documentation");
 	}
 
 	public static String urlTo(Class<?> cl) {

@@ -15,7 +15,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -24,13 +23,13 @@ import com.google.common.collect.Multiset;
 import com.google.common.primitives.Chars;
 
 import io.github.pfwikis.bots.common.Wiki;
-import io.github.pfwikis.bots.common.api.generated.params.AAPIEditContentmodel;
-import io.github.pfwikis.bots.common.api.generated.params.NS;
-import io.github.pfwikis.bots.common.api.model.PageRef;
 import io.github.pfwikis.bots.common.bots.RunContext;
 import io.github.pfwikis.bots.common.bots.SimpleBot;
 import io.github.pfwikis.bots.utils.Hash32;
 import io.github.pfwikis.bots.utils.Jackson;
+import online.hegner.mwapigen.ttrpghistory.action.parameters.EditContentmodel;
+import online.hegner.mwapigen.ttrpghistory.common.NS;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
 import tools.jackson.databind.JsonNode;
 
 public class MapSearchPage extends SimpleBot {
@@ -88,8 +87,8 @@ public class MapSearchPage extends SimpleBot {
 				.sorted()
 				.<JsonNode>map(Jackson.JSON::valueToTree)
 				.forEach(arr::add);
-			var page = PageRef.of(NS.FACTS, "Map/"+e.getKey());
-			run.getWiki().editJsonIfChange(page, arr, "Automatic Update", AAPIEditContentmodel.JSONDATA);
+			var page = MWTitle.of(NS.FACTS, "Map/"+e.getKey());
+			run.getWiki().editJsonIfChange(page, arr, "Automatic Update", EditContentmodel.JSONDATA);
 		}
 	}
 	
@@ -194,7 +193,7 @@ public class MapSearchPage extends SimpleBot {
 			sb.append("</ul>\n");
 		}
 		sb.append("</ul>");
-		run.getWiki().editIfChange(PageRef.of(NS.FACTS, "Map"), sb.toString(), "Automatic update");
+		run.getWiki().editIfChange(MWTitle.of(NS.FACTS, "Map"), sb.toString(), "Automatic update");
 	}
 
 	private static String key(Multiset<String> labelCounts, String label, String category) {

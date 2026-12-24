@@ -12,10 +12,11 @@ import org.apache.commons.lang3.tuple.Pair;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 
-import io.github.pfwikis.bots.common.api.model.PageTitle;
 import io.github.pfwikis.bots.common.api.responses.SemanticAsk.WikiDate;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import online.hegner.mwapigen.ttrpghistory.Site;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageRef;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.NumericNode;
 import tools.jackson.databind.node.StringNode;
@@ -33,7 +34,7 @@ public enum SMWPropertyType {
 		"Boolean"
 	) {
 		@Override
-		public Boolean convertToJava(JsonNode v) {
+		public Boolean convertToJava(Site site, JsonNode v) {
 			return "t".equals(v.stringValue());
 		}
 	},
@@ -48,7 +49,7 @@ public enum SMWPropertyType {
 		"Date"
 	) {
 		@Override
-		public Temporal convertToJava(JsonNode v) {
+		public Temporal convertToJava(Site site, JsonNode v) {
 			return WikiDate.parseRaw(v.stringValue());
 		}
 	},
@@ -83,7 +84,7 @@ public enum SMWPropertyType {
     	"Number"
 	) {
 		@Override
-		public Number convertToJava(JsonNode v) {
+		public Number convertToJava(Site site, JsonNode v) {
 			if(v instanceof StringNode tn) {
 				var dec = new BigDecimal(tn.stringValue());
 				if(dec.stripTrailingZeros().scale()<=0) {
@@ -106,8 +107,8 @@ public enum SMWPropertyType {
 		"Page"
 	) {
 		@Override
-		public PageTitle convertToJava(JsonNode v) {
-			return PageTitle.of(v);
+		public PageRef convertToJava(Site site, JsonNode v) {
+			return PageRef.fromJson(site, null, v);
 		}
 	},
     QUANTITY(
@@ -177,7 +178,7 @@ public enum SMWPropertyType {
 		return res;
 	}
 
-	public Object convertToJava(JsonNode v) {
+	public Object convertToJava(Site site, JsonNode v) {
 		return v.stringValue();
 	}
 }

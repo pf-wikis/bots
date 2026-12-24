@@ -1,32 +1,20 @@
 package io.github.pfwikis.bots.orga;
 
 import java.math.BigDecimal;
-import java.math.MathContext;
 import java.math.RoundingMode;
-import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
-import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Objects;
-import java.util.concurrent.TimeUnit;
 
 import com.beust.jcommander.Parameters;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import io.github.pfwikis.bots.common.Wiki;
-import io.github.pfwikis.bots.common.api.generated.params.NS;
-import io.github.pfwikis.bots.common.api.generated.params.UserGroup;
-import io.github.pfwikis.bots.common.api.model.PageRef;
 import io.github.pfwikis.bots.common.bots.RunContext;
 import io.github.pfwikis.bots.common.bots.SimpleBot;
-import io.github.pfwikis.bots.utils.Jackson;
 import lombok.extern.slf4j.Slf4j;
-import net.dv8tion.jda.api.entities.Widget;
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
+import online.hegner.mwapigen.ttrpghistory.common.NS;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageRef;
 
 @Slf4j
 @Parameters
@@ -53,7 +41,7 @@ public class FundingStatus extends SimpleBot {
 		var goal = new BigDecimal(960);
 
 		run.getWiki().editIfChange(
-			PageRef.of(NS.TEMPLATE, "Funding status"),
+			MWTitle.of(NS.TEMPLATE, "Funding status"),
 			"""
 			<noinclude>
 				{{Bot created|VirenerusBot#%3$s}}
@@ -93,7 +81,7 @@ public class FundingStatus extends SimpleBot {
 		);
 		
 		run.getWiki().editIfChange(
-			PageRef.of(NS.WIDGET, "Funding status"),
+			MWTitle.of(NS.WIDGET, "Funding status"),
 			"""
 			<noinclude>
 				{{Bot created|VirenerusBot#%s}}

@@ -4,10 +4,10 @@ import static io.github.pfwikis.bots.facts.SFactsProperties.On_page;
 
 import java.util.List;
 
-import io.github.pfwikis.bots.common.api.model.PageTitle;
 import io.github.pfwikis.bots.common.api.responses.SemanticSubject;
 import io.github.pfwikis.bots.facts.model.SProperty;
 import io.github.pfwikis.bots.utils.MWJsonHelper;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageTitle;
 
 public abstract class BookPart {
 	

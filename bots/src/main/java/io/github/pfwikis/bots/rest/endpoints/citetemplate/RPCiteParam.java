@@ -4,10 +4,10 @@ import org.apache.commons.lang3.StringUtils;
 
 import com.google.common.primitives.Ints;
 
-import io.github.pfwikis.bots.common.api.generated.params.NS;
-import io.github.pfwikis.bots.common.api.model.PageTitle;
 import io.github.pfwikis.bots.common.api.responses.SemanticSubject;
 import lombok.Data;
+import online.hegner.mwapigen.ttrpghistory.common.NS;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageTitle;
 
 @Data
 public class RPCiteParam {

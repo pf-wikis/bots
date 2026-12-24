@@ -9,15 +9,17 @@ import java.util.stream.Collectors;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import io.github.pfwikis.bots.common.api.model.AnyJson;
-import io.github.pfwikis.bots.common.api.model.PageTitle;
-
 import static io.github.pfwikis.bots.facts.SFactsProperties.Fact_type;
 import io.github.pfwikis.bots.facts.model.SConcept;
 import io.github.pfwikis.bots.facts.model.SMWPropertyType;
 import lombok.Data;
 import lombok.Setter;
+import online.hegner.mwapigen.ttrpghistory.Site;
+import online.hegner.mwapigen.ttrpghistory.common.AnyJson;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageTitle;
+import tools.jackson.databind.DeserializationContext;
 import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.SerializationContext;
 import tools.jackson.databind.annotation.JsonDeserialize;
 import tools.jackson.databind.util.StdConverter;
 
@@ -125,10 +127,18 @@ public class SemanticSubject extends AnyJson implements SemanticObject, Comparab
 	public static class DataItemConverter extends StdConverter<Value, Object> {
 
 		@Override
-		public Object convert(Value value) {
+	    public Object convert(DeserializationContext ctxt, Value value) {
 			if(value.item.isNull())
 				return null;
-			return value.type.convertToJava(value.item);
+			return value.type.convertToJava(
+					(Site)ctxt.findInjectableValue(Site.class, null, null, false, false),
+					value.item
+			);
+	    }
+
+		@Override
+		public Object convert(Value value) {
+			throw new UnsupportedOperationException();
 		}
 	}
 

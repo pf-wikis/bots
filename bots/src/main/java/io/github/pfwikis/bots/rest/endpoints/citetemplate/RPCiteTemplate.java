@@ -2,12 +2,12 @@ package io.github.pfwikis.bots.rest.endpoints.citetemplate;
 
 import static io.github.pfwikis.bots.facts.SFactsProperties.Author;
 import static io.github.pfwikis.bots.facts.SFactsProperties.Author_all;
-import static io.github.pfwikis.bots.facts.SFactsProperties.Fact_type;
-import static io.github.pfwikis.bots.facts.SFactsProperties.Is_subsection;
 import static io.github.pfwikis.bots.facts.SFactsProperties.On_page;
 import static io.github.pfwikis.bots.facts.SFactsProperties.Primary_author;
-import static io.github.pfwikis.bots.facts.SFactsProperties.Release_year;
 import static io.github.pfwikis.bots.facts.SFactsProperties.To_page;
+import static io.github.pfwikis.bots.facts.SFactsProperties.Fact_type;
+import static io.github.pfwikis.bots.facts.SFactsProperties.Release_year;
+import static io.github.pfwikis.bots.facts.SFactsProperties.Is_subsection;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -16,13 +16,11 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
-
 import com.beust.jcommander.Parameters;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.primitives.Ints;
 
-import io.github.pfwikis.bots.common.api.model.PageTitle;
 import io.github.pfwikis.bots.common.api.responses.SemanticSubject;
 import io.github.pfwikis.bots.facts.SModel;
 import io.github.pfwikis.bots.rest.RPEndpoint;
@@ -32,6 +30,7 @@ import io.github.pfwikis.bots.rest.endpoints.citetemplate.model.BookDef;
 import io.github.pfwikis.bots.rest.endpoints.citetemplate.model.SectionDef;
 import io.github.pfwikis.bots.utils.RockerHelper;
 import lombok.extern.slf4j.Slf4j;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageTitle;
 
 @Slf4j
 @Parameters
