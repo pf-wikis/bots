@@ -176,7 +176,7 @@
 	    <dependency>
 			<groupId>online.hegner.mwapigen</groupId>
 			<artifactId>ttrpghistory-api</artifactId>
-			<version>0.2.0.20261223</version>
+			<version>[0.2,)</version>
 		</dependency>
 	</dependencies>
 	<build>

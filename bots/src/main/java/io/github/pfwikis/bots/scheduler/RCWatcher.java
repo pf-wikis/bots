@@ -48,7 +48,7 @@ public class RCWatcher extends Schedulable {
 				loadChanges();
 				
 				for(var change:edits) {
-					handleChange(change.getTitle(), change.getTimestamp());
+					handleChange(change.getPage(), change.getTimestamp());
 					if(change.getTimestamp() != null && (nextEditTimestamp == null || change.getTimestamp().isAfter(nextEditTimestamp))) {
 						nextEditTimestamp = change.getTimestamp();
 					}
@@ -81,7 +81,7 @@ public class RCWatcher extends Schedulable {
 		log.info("Querying edits since {}", nextEditTimestamp);
 		edits = wiki.getSharedApi().getRecentChanges(nextEditTimestamp.minus(OVERLAP), null, null);
 		log.info("Querying moves since {}", nextMoveTimestamp);
-		moves = wiki.getSharedApi().getRecentLogEvents(AAPIQueryLogeventsType.MOVE, nextMoveTimestamp.minus(OVERLAP));
+		moves = wiki.getSharedApi().getRecentLogEvents(QueryLogeventsType.MOVE, nextMoveTimestamp.minus(OVERLAP));
 		Collections.reverse(edits);
 		Collections.reverse(moves);
 
