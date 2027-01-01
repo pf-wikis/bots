@@ -9,11 +9,12 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import io.github.pfwikis.bots.utils.Jackson;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
+import online.hegner.mwapigen.ttrpghistory.Site;
 import tools.jackson.core.JacksonException;
 
 public class Zeffy {
 
-	public static <T> List<T> request(Class<T> type, String zeffyToken, String url) throws JacksonException, IOException {
+	public static <T> List<T> request(Site site, Class<T> type, String zeffyToken, String url) throws JacksonException, IOException {
 		OkHttpClient client = new OkHttpClient();
 		var result = new ArrayList<T>();
 		boolean cont = true;
@@ -25,10 +26,10 @@ public class Zeffy {
 				  .addHeader("Accept", "application/json")
 				  .addHeader("Authorization", "Bearer "+zeffyToken)
 				  .build();
-			Response<T> resp = Jackson.JSON.readValue(client.newCall(request)
+			Response<T> resp = Jackson.json(site).readValue(client.newCall(request)
 					.execute()
 					.body()
-					.bytes(), Jackson.JSON.getTypeFactory().constructParametricType(Response.class, type));
+					.bytes(), Jackson.json(site).getTypeFactory().constructParametricType(Response.class, type));
 			result.addAll(resp.data);
 			cont = resp.has_more;
 			next = resp.next_cursor;

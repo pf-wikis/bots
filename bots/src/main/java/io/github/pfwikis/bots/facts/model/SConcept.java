@@ -16,6 +16,7 @@ import lombok.Setter;
 import lombok.Value;
 import lombok.experimental.Accessors;
 import lombok.experimental.Tolerate;
+import online.hegner.mwapigen.ttrpghistory.Site;
 import online.hegner.mwapigen.ttrpghistory.common.NS;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
 import tools.jackson.core.JacksonException;
@@ -146,12 +147,12 @@ public class SConcept {
 				|| generatedProperties.contains(p);
 	}
 
-	public String generateTemplateData() throws JacksonException {
+	public String generateTemplateData(Site site) throws JacksonException {
 		var props = Lists.newArrayList(this.allProperties()).stream()
 				//.filter(p->p.getGenerateWikitext() == null)
 				.toList();
-		var params = new ObjectNode(Jackson.JSON.getNodeFactory());
-		props.forEach(p->params.set(p.getName(), new ObjectNode(Jackson.JSON.getNodeFactory())
+		var params = new ObjectNode(Jackson.json(site).getNodeFactory());
+		props.forEach(p->params.set(p.getName(), new ObjectNode(Jackson.json(site).getNodeFactory())
 				.put("required", p.isRequired())
 				.put("description", p.getDescription())
 				.put("default", p.getDefaultValue())
@@ -159,9 +160,9 @@ public class SConcept {
 			));
 		
 		var paramOrder = props.stream().map(p->p.getName()).toList();
-		return Jackson.JSON.writeValueAsString(new ObjectNode(Jackson.JSON.getNodeFactory())
+		return Jackson.json(site).writeValueAsString(new ObjectNode(Jackson.json(site).getNodeFactory())
 			.set("params", params)
-			.set("paramOrder", Jackson.JSON.valueToTree(paramOrder))
+			.set("paramOrder", Jackson.json(site).valueToTree(paramOrder))
 			.put("format", "block"));
 	}
 

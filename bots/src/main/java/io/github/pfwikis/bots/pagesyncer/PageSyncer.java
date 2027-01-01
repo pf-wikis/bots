@@ -15,8 +15,6 @@ import io.github.pfwikis.bots.common.bots.RunOnPageBot;
 import lombok.extern.slf4j.Slf4j;
 import online.hegner.mwapigen.ttrpghistory.common.NS;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
-import online.hegner.mwapigen.ttrpghistory.common.pageref.PageRef;
-import online.hegner.mwapigen.ttrpghistory.common.pageref.PageTitle;
 
 @Slf4j
 @Parameters

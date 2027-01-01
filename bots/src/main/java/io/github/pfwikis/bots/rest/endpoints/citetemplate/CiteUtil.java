@@ -5,7 +5,6 @@ import java.util.Set;
 
 import io.github.pfwikis.bots.facts.SModel;
 import io.github.pfwikis.bots.facts.model.SConcept;
-import online.hegner.mwapigen.ttrpghistory.common.pageref.MWRef;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.PageTitle;
 

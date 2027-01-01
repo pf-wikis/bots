@@ -25,6 +25,7 @@ public class UserPromoter extends SimpleBot {
 	protected void run(RunContext ctx) throws Exception {
 		
 		var contacts = Zeffy.request(
+			run.getServer().getSite(),
 			Contact.class,
 			zeffyToken,
 			"https://api.zeffy.com/api/v1/contacts?limit=100"

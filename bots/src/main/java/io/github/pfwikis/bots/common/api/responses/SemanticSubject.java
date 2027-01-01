@@ -1,5 +1,7 @@
 package io.github.pfwikis.bots.common.api.responses;
 
+import static io.github.pfwikis.bots.facts.SFactsProperties.Fact_type;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -9,7 +11,6 @@ import java.util.stream.Collectors;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import static io.github.pfwikis.bots.facts.SFactsProperties.Fact_type;
 import io.github.pfwikis.bots.facts.model.SConcept;
 import io.github.pfwikis.bots.facts.model.SMWPropertyType;
 import lombok.Data;
@@ -19,7 +20,6 @@ import online.hegner.mwapigen.ttrpghistory.common.AnyJson;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.PageTitle;
 import tools.jackson.databind.DeserializationContext;
 import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.SerializationContext;
 import tools.jackson.databind.annotation.JsonDeserialize;
 import tools.jackson.databind.util.StdConverter;
 

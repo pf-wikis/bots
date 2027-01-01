@@ -1,8 +1,9 @@
 @import io.github.pfwikis.bots.facts.model.SConcept
 @import io.github.pfwikis.bots.facts.util.ConceptUtil
 @import io.github.pfwikis.bots.rest.endpoints.citetemplate.CiteUtil
+@import online.hegner.mwapigen.ttrpghistory.Site
 
-@args(SConcept c)
+@args(Site site, SConcept c)
 <noinclude>
 {{Bot created|VirenerusBot#Facts Master}}
 {{#template_params:
@@ -104,5 +105,5 @@
 }
 </includeonly>
 <noinclude>
-	<templatedata>@c.generateTemplateData()</templateData>
+	<templatedata>@c.generateTemplateData(site)</templateData>
 </noinclude>

@@ -3,6 +3,7 @@ package io.github.pfwikis.bots.common;
 import java.time.Duration;
 import java.util.concurrent.Callable;
 
+import io.github.pfwikis.bots.utils.Jackson;
 import io.github.pfwikis.bots.utils.SimpleCache;
 import io.github.pfwikis.bots.utils.SimpleCache.CacheId;
 import lombok.Getter;
@@ -12,8 +13,7 @@ import online.hegner.mwapigen.ttrpghistory.Site;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.MWRef;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.PageId;
-import online.hegner.mwapigen.ttrpghistory.common.pageref.PageRef;
-import online.hegner.mwapigen.ttrpghistory.common.pageref.PageTitle;
+import tools.jackson.databind.ObjectMapper;
 
 @Getter
 @RequiredArgsConstructor
@@ -21,17 +21,20 @@ public enum Wiki {
 	PF(
 		"Pathfinder",
 		"pf",
-		Site.PF
+		Site.PF,
+		Jackson.json(Site.PF)
 	),
 	SF(
 		"Starfinder",
 		"sf",
-		Site.SF
+		Site.SF,
+		Jackson.json(Site.SF)
 	);
 	
 	private final String name;
 	private final String code;
 	private final Site site;
+	private final ObjectMapper json;
 	private String masterAccount = "VirenerusBot";
 	@Setter
 	private WikiAPI sharedApi;

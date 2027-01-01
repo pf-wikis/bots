@@ -12,7 +12,6 @@ import com.beust.jcommander.Parameters;
 import io.github.pfwikis.bots.common.Discord;
 import io.github.pfwikis.bots.common.bots.RunContext;
 import io.github.pfwikis.bots.common.bots.SimpleBot;
-import io.github.pfwikis.bots.utils.WikitextHelper;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import online.hegner.mwapigen.ttrpghistory.common.NS;

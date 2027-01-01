@@ -5,7 +5,6 @@ import java.util.Objects;
 import org.apache.commons.lang3.StringUtils;
 
 import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
-import online.hegner.mwapigen.ttrpghistory.common.pageref.PageTitle;
 
 public class WikitextHelper {
 	

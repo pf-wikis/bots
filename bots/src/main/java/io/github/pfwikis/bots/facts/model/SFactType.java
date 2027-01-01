@@ -3,7 +3,6 @@ package io.github.pfwikis.bots.facts.model;
 import java.lang.reflect.ParameterizedType;
 import java.util.List;
 
-
 import io.github.pfwikis.bots.utils.Jackson;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -30,7 +29,7 @@ public abstract class SFactType<JType> {
 			t=t.getSuperclass();
 		}
 		ParameterizedType sup = (ParameterizedType)t.getGenericSuperclass();
-		return Jackson.JSON.constructType(sup.getActualTypeArguments()[0]);
+		return Jackson.YAML.constructType(sup.getActualTypeArguments()[0]);
 	}
 
 	public String wikitextToDisplayFact(SProperty<JType> p, String v) {

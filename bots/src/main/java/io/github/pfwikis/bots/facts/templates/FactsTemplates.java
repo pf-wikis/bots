@@ -17,8 +17,8 @@ import io.github.pfwikis.bots.facts.model.SProperty;
 import io.github.pfwikis.bots.meta.Meta;
 import io.github.pfwikis.bots.rest.endpoints.infobox.autocategorization.AutoCategorizer;
 import lombok.extern.slf4j.Slf4j;
+import online.hegner.mwapigen.ttrpghistory.Site;
 import online.hegner.mwapigen.ttrpghistory.common.NS;
-import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
 
 @Slf4j
@@ -42,7 +42,7 @@ public class FactsTemplates extends SimpleBot {
 		handlePropertyDefinitions();
 		
 		for(var concept:concepts) {
-			handleConcept(concept);
+			handleConcept(run.getServer().getSite(), concept);
 		}
 	}
 	
@@ -76,9 +76,9 @@ public class FactsTemplates extends SimpleBot {
 		}
 	}
 
-	private void handleConcept(SConcept c) {
+	private void handleConcept(Site site, SConcept c) {
 		try {
-			make(run.getWiki(), MWTitle.of("Template:Facts/"+c.getName()), MakeTemplate.template(c));
+			make(run.getWiki(), MWTitle.of("Template:Facts/"+c.getName()), MakeTemplate.template(site, c));
 			make(run.getWiki(), MWTitle.of("Template:Facts/"+c.getName()+"/Input"), MakeTemplateInput.template(c));
 			make(run.getWiki(), MWTitle.of("Template:Facts/"+c.getName()+"/Ask"), MakeTemplateAsk.template(c.getName(), c));
 			make(run.getWiki(), MWTitle.of("Template:Facts/"+c.getName()+"/Show"), MakeTemplateShow.template(c.getName(), c));
@@ -86,18 +86,18 @@ public class FactsTemplates extends SimpleBot {
 			make(run.getWiki(), MWTitle.of("Category:Facts about "+c.getPluralName()), MakeCategory.template(c.getName(), c.getPluralName(), c));
 			
 			for(var subForm:c.getSubConcepts()) {
-				handleSubForm(c, subForm);
+				handleSubForm(site, c, subForm);
 			}
 		} catch(Exception e) {
 			this.reportException(new RuntimeException("Failed to create facts utilities for "+c.getName(), e));
 		}
 	}
 	
-	private void handleSubForm(SConcept parent, SConcept subForm) {
+	private void handleSubForm(Site site, SConcept parent, SConcept subForm) {
 		try {
 			var slashName = parent.getName()+"/"+subForm.getName();
 			var spaceName = parent.getName()+" "+subForm.getPluralName();
-			make(run.getWiki(), MWTitle.of("Template:Facts/"+slashName), MakeSubTemplate.template(parent, subForm));
+			make(run.getWiki(), MWTitle.of("Template:Facts/"+slashName), MakeSubTemplate.template(site, parent, subForm));
 			make(run.getWiki(), MWTitle.of("Template:Facts/"+slashName+"/Ask"), MakeTemplateAsk.template(slashName, subForm));
 			make(run.getWiki(), MWTitle.of("Template:Facts/"+slashName+"/Show"), MakeTemplateShow.template(slashName, subForm));
 			make(run.getWiki(), MWTitle.of("Form:"+slashName), MakeForm.template(slashName, spaceName, subForm, true));

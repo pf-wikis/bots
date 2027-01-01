@@ -14,7 +14,6 @@ import io.github.pfwikis.bots.common.bots.SimpleBot;
 import lombok.extern.slf4j.Slf4j;
 import online.hegner.mwapigen.ttrpghistory.common.NS;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
-import online.hegner.mwapigen.ttrpghistory.common.pageref.PageRef;
 
 @Slf4j
 @Parameters
@@ -31,6 +30,7 @@ public class FundingStatus extends SimpleBot {
 		var lastYear = LocalDateTime.now().minusYears(1).toInstant(ZoneOffset.UTC).toEpochMilli()
 				/1000L;
 		var payments = Zeffy.request(
+			run.getServer().getSite(),
 			Payment.class,
 			zeffyToken,
 			"https://api.zeffy.com/api/v1/payments?limit=100&status=succeeded&created[gt]="+lastYear

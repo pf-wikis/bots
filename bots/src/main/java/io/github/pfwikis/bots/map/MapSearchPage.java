@@ -16,6 +16,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.google.common.collect.HashMultiset;
@@ -26,7 +27,6 @@ import io.github.pfwikis.bots.common.Wiki;
 import io.github.pfwikis.bots.common.bots.RunContext;
 import io.github.pfwikis.bots.common.bots.SimpleBot;
 import io.github.pfwikis.bots.utils.Hash32;
-import io.github.pfwikis.bots.utils.Jackson;
 import online.hegner.mwapigen.ttrpghistory.action.parameters.EditContentmodel;
 import online.hegner.mwapigen.ttrpghistory.common.NS;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
@@ -59,7 +59,7 @@ public class MapSearchPage extends SimpleBot {
 	public void run(RunContext ctx) throws IOException, InterruptedException {
 		if(run.getServer() == Wiki.SF) return;
 		
-		var categories = loadMapSearchInfo(antiProtectionSecret);
+		var categories = loadMapSearchInfo(run.getServer(), antiProtectionSecret);
 		createSearchDocs(categories);
 		var result = new ArrayList<WikiJson>();
 		
@@ -82,10 +82,10 @@ public class MapSearchPage extends SimpleBot {
 		var perHash=result.stream()
 			.collect(Collectors.groupingBy(e->Hash32.hash32(e.name, 1)));
 		for(var e:perHash.entrySet()) {
-			var arr = Jackson.JSON.createArrayNode();
+			var arr = run.getJson().createArrayNode();
 			e.getValue().stream()
 				.sorted()
-				.<JsonNode>map(Jackson.JSON::valueToTree)
+				.<JsonNode>map(run.getJson()::valueToTree)
 				.forEach(arr::add);
 			var page = MWTitle.of(NS.FACTS, "Map/"+e.getKey());
 			run.getWiki().editJsonIfChange(page, arr, "Automatic Update", EditContentmodel.JSONDATA);
@@ -123,7 +123,7 @@ public class MapSearchPage extends SimpleBot {
 		return new BigDecimal(width/height).setScale(2,RoundingMode.HALF_UP);
 	}
 
-	public static List<Category> loadMapSearchInfo(String antiProtectionSecret) throws IOException, InterruptedException {
+	public static List<Category> loadMapSearchInfo(Wiki server, String antiProtectionSecret) throws IOException, InterruptedException {
 		HttpClient httpClient = HttpClient.newHttpClient();
     	HttpRequest request = HttpRequest.newBuilder()
     		.header("User-Agent", antiProtectionSecret)
@@ -132,7 +132,7 @@ public class MapSearchPage extends SimpleBot {
     	var body = new String(resp.body(), StandardCharsets.UTF_8);
     	body = body.replaceAll("\"-?Infinity\"", "null");
         
-		var categoriesIn = List.of(Jackson.JSON.readValue(body, CategoryIn[].class));
+		var categoriesIn = List.of(server.getJson().readValue(body, CategoryIn[].class));
 		var labelCounts = HashMultiset.<String>create();
 		categoriesIn.forEach(cat->cat.entries.forEach(e->labelCounts.add(e.label)));
 		
@@ -199,7 +199,7 @@ public class MapSearchPage extends SimpleBot {
 	private static String key(Multiset<String> labelCounts, String label, String category) {
 		var key = label;
 		if(labelCounts.count(label)>1) {
-			key=StringUtils.capitalize(StringUtils.removeEnd(category, "s"))+":"+key;
+			key=StringUtils.capitalize(Strings.CS.removeEnd(category, "s"))+":"+key;
 		}
 		
 		if(key.contains("=") || key.contains("|"))

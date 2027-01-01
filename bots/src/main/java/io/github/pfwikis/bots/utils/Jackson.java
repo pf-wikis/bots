@@ -1,13 +1,19 @@
 package io.github.pfwikis.bots.utils;
 
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.stream.Collectors;
+
 import org.snakeyaml.engine.v2.api.DumpSettings;
 import org.snakeyaml.engine.v2.api.LoadSettings;
 import org.snakeyaml.engine.v2.common.ScalarStyle;
 
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 
+import online.hegner.mwapigen.ttrpghistory.Site;
 import tools.jackson.core.StreamReadFeature;
 import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.InjectableValues;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.SerializationFeature;
@@ -22,7 +28,8 @@ import tools.jackson.datatype.guava.GuavaModule;
 
 public class Jackson {
 
-	public static final ObjectMapper JSON;
+	private static final ObjectMapper JSON;
+	private static final Map<Site, ObjectMapper> PER_SITE;
 	public static final ObjectMapper JSON_LENIENT;
 	public static final ObjectMapper YAML;
 	public static final JsonNodeFactory NODES;
@@ -55,6 +62,14 @@ public class Jackson {
 			.enable(StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION)
 			.findAndAddModules()
 			.build();
+		PER_SITE = new EnumMap<Site, ObjectMapper>(Site.SET_ALL
+				.stream()
+				.collect(Collectors.toMap(
+					s->s,
+					s->JSON.rebuild()
+						.injectableValues(new InjectableValues.Std().addValue(Site.class, s))
+						.build()
+			)));
 		NODES = JSON.getNodeFactory();
 		
 		JSON_LENIENT = JSON.rebuild()
@@ -66,5 +81,9 @@ public class Jackson {
 		if(stringOrNull == null)
 			return null;
 		return NODES.stringNode(stringOrNull);
+	}
+	
+	public static ObjectMapper json(Site site) {
+		return PER_SITE.get(site);
 	}
 }

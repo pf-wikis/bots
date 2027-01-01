@@ -12,7 +12,6 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-
 import io.github.pfwikis.bots.facts.model.SProperty;
 import io.github.pfwikis.bots.rest.endpoints.infobox.autocategorization.ACRule.RuleDoc;
 

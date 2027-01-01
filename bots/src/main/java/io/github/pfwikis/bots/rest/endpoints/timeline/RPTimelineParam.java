@@ -1,10 +1,10 @@
 package io.github.pfwikis.bots.rest.endpoints.timeline;
 
-import com.google.common.base.CharMatcher;
-
 import static com.google.common.base.CharMatcher.inRange;
 
 import org.apache.commons.lang3.StringUtils;
+
+import com.google.common.base.CharMatcher;
 
 import lombok.Data;
 

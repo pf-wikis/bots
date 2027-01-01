@@ -58,7 +58,7 @@ public class Assistant extends SimpleBot {
 		String env = System.getenv("ISSUE_TEMPLATE");
 		log.info("Got task from issue: {}", env);
 		if(!StringUtils.isBlank(env)) {
-			var task = Jackson.JSON.readValue(env, Task.class);
+			var task = Jackson.json(run.getServer().getSite()).readValue(env, Task.class);
 			if(run.getServer().getSite().getProjectNamespace().equalsIgnoreCase(task.getWiki())) {
 				execute(task);
 				taskDone = true;

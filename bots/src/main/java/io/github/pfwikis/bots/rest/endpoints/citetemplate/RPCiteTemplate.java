@@ -2,12 +2,12 @@ package io.github.pfwikis.bots.rest.endpoints.citetemplate;
 
 import static io.github.pfwikis.bots.facts.SFactsProperties.Author;
 import static io.github.pfwikis.bots.facts.SFactsProperties.Author_all;
+import static io.github.pfwikis.bots.facts.SFactsProperties.Fact_type;
+import static io.github.pfwikis.bots.facts.SFactsProperties.Is_subsection;
 import static io.github.pfwikis.bots.facts.SFactsProperties.On_page;
 import static io.github.pfwikis.bots.facts.SFactsProperties.Primary_author;
-import static io.github.pfwikis.bots.facts.SFactsProperties.To_page;
-import static io.github.pfwikis.bots.facts.SFactsProperties.Fact_type;
 import static io.github.pfwikis.bots.facts.SFactsProperties.Release_year;
-import static io.github.pfwikis.bots.facts.SFactsProperties.Is_subsection;
+import static io.github.pfwikis.bots.facts.SFactsProperties.To_page;
 
 import java.time.Duration;
 import java.util.ArrayList;

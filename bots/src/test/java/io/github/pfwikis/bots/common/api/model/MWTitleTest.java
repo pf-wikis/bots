@@ -10,7 +10,6 @@ import org.junit.jupiter.params.provider.CsvSource;
 import online.hegner.mwapigen.ttrpghistory.common.Interwiki;
 import online.hegner.mwapigen.ttrpghistory.common.NS;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
-import online.hegner.mwapigen.ttrpghistory.common.pageref.PageRef;
 
 @ExtendWith(SoftAssertionsExtension.class)
 class MWTitleTest {

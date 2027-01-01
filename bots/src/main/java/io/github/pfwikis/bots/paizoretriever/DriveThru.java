@@ -23,7 +23,6 @@ import lombok.extern.slf4j.Slf4j;
 import online.hegner.mwapigen.ttrpghistory.action.parameters.EditContentmodel;
 import online.hegner.mwapigen.ttrpghistory.common.NS;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
-import online.hegner.mwapigen.ttrpghistory.common.pageref.PageRef;
 
 @Slf4j
 public class DriveThru extends DualBot {
@@ -96,7 +95,7 @@ public class DriveThru extends DualBot {
 			.collect(Collectors.groupingBy(e->Hash32.hash32(e.getKey(), 1)));
 		
 		for(var e:perHash.entrySet()) {
-			var res = Jackson.JSON.createObjectNode();
+			var res = run.getPfRun().getJson().createObjectNode();
 			e.getValue().stream()
 				.sorted(Comparator.comparing(Pair::getKey))
 				.forEach(p->res.putObject(p.getKey())

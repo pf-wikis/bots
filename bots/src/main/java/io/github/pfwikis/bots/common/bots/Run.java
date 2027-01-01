@@ -14,6 +14,7 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
+import tools.jackson.databind.ObjectMapper;
 
 @Slf4j
 @Setter @Getter
@@ -41,6 +42,10 @@ public abstract class Run {
 		@SuppressWarnings("unchecked")
 		public synchronized <T> T cache(CacheId cacheId, String key, Callable<T> calc) {
 			return (T)cache.cache(cacheId, key, calc);
+		}
+
+		public ObjectMapper getJson() {
+			return server.getJson();
 		}
 
 	}

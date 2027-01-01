@@ -17,7 +17,6 @@ import io.github.pfwikis.bots.common.api.MWApiCache;
 import io.github.pfwikis.bots.common.api.responses.SemanticAsk;
 import io.github.pfwikis.bots.common.api.responses.SemanticAsk.Result;
 import io.github.pfwikis.bots.common.api.responses.UserByMail;
-import io.github.pfwikis.bots.utils.Jackson;
 import io.github.pfwikis.bots.utils.SimpleCache.CacheId;
 import lombok.Getter;
 import lombok.experimental.Delegate;
@@ -52,15 +51,11 @@ import online.hegner.mwapigen.ttrpghistory.action.parameters.QueryRecentchangesP
 import online.hegner.mwapigen.ttrpghistory.action.parameters.QueryRecentchangesShow;
 import online.hegner.mwapigen.ttrpghistory.action.parameters.QueryRecentchangesType;
 import online.hegner.mwapigen.ttrpghistory.action.responses.Category;
-import online.hegner.mwapigen.ttrpghistory.action.responses.DeleteResponse;
 import online.hegner.mwapigen.ttrpghistory.action.responses.LogEvent;
 import online.hegner.mwapigen.ttrpghistory.action.responses.Page;
 import online.hegner.mwapigen.ttrpghistory.action.responses.ParseResponse;
-import online.hegner.mwapigen.ttrpghistory.action.responses.QueryResponse;
 import online.hegner.mwapigen.ttrpghistory.action.responses.RecentChange;
-import online.hegner.mwapigen.ttrpghistory.action.responses.UploadResponse;
 import online.hegner.mwapigen.ttrpghistory.action.responses.User;
-import online.hegner.mwapigen.ttrpghistory.action.responses.UserrightsResponse;
 import online.hegner.mwapigen.ttrpghistory.common.Exceptions.MissingPageException;
 import online.hegner.mwapigen.ttrpghistory.common.NS;
 import online.hegner.mwapigen.ttrpghistory.common.UserGroup;
@@ -113,9 +108,9 @@ public class WikiAPI implements PageIdResolver {
 		try {
 			var oldRaw = wiki.getWikitext(page);
 			//double conversion done to normalize
-			if(oldRaw != null) old = Jackson.JSON.writeValueAsString(Jackson.JSON.readTree(oldRaw));
+			if(oldRaw != null) old = server.getJson().writeValueAsString(server.getJson().readTree(oldRaw));
 		} catch(MissingPageException e) {}
-		var contentStr = Jackson.JSON.writeValueAsString(content);
+		var contentStr = server.getJson().writeValueAsString(content);
 		
 		if(!contentStr.equals(old)) {
 			wiki.edit(page, contentStr, reason, contentModel);
@@ -235,11 +230,11 @@ public class WikiAPI implements PageIdResolver {
 	}
 	
 	private static final Map<Class<?>, JavaType> PRINTOUT_TYPES = new HashMap<>();
-	private static synchronized JavaType printoutType(Class<?>cl) {
+	private static synchronized JavaType printoutType(Wiki server, Class<?>cl) {
 		return PRINTOUT_TYPES.computeIfAbsent(cl, 
-				t->Jackson.JSON.getTypeFactory().constructSimpleType(
+				t->server.getJson().getTypeFactory().constructSimpleType(
 						SemanticAsk.Query.class,
-						new JavaType[] {Jackson.JSON.getTypeFactory().constructType(t)}
+						new JavaType[] {server.getJson().getTypeFactory().constructType(t)}
 				)
 		);
 	}
@@ -254,7 +249,7 @@ public class WikiAPI implements PageIdResolver {
 					Ask.create(query+"|limit="+limit+"|offset="+offset)
 						.api_version(AskApi_version.V_3),
 					"query",
-					printoutType(printoutType)
+					printoutType(server, printoutType)
 			);
 			offset = resp.response().getQueryContinueOffset();
 			resp.result().getResults().stream().flatMap(e->e.values().stream()).forEach(result::add);
@@ -268,7 +263,7 @@ public class WikiAPI implements PageIdResolver {
 				Ask.create(query+"|limit="+limit)
 					.api_version(AskApi_version.V_3),
 				"query",
-				printoutType(printoutType)
+				printoutType(server, printoutType)
 		);
 		
 		return resp.result().getResults().stream().flatMap(e->e.values().stream()).toList();

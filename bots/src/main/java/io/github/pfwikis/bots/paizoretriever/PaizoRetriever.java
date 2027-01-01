@@ -43,7 +43,6 @@ import net.creativecouple.validation.isbn.ISBN;
 import online.hegner.mwapigen.ttrpghistory.action.parameters.EditContentmodel;
 import online.hegner.mwapigen.ttrpghistory.common.NS;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
-import online.hegner.mwapigen.ttrpghistory.common.pageref.PageRef;
 import tools.jackson.databind.JsonNode;
 
 @Slf4j
@@ -77,8 +76,8 @@ public class PaizoRetriever extends DualBot {
 	@Override
 	public void run(RunContext ctx) throws Exception {
 		var originalState = run.getPfWiki().getWikitext(STATE_PAGE);
-		var originalJson = Jackson.JSON.readTree(originalState);
-		State state = Jackson.JSON.treeToValue(originalJson, State.class);
+		var originalJson = run.getPfRun().getJson().readTree(originalState);
+		State state = run.getPfRun().getJson().treeToValue(originalJson, State.class);
 		var now = Instant.now();
 
 		try {
@@ -134,9 +133,9 @@ public class PaizoRetriever extends DualBot {
 		} catch(Exception e) {
 			log.error("Failed paizo crawling", e);
 		} finally {
-			var newState = Jackson.JSON.valueToTree(state);
+			var newState = run.getPfRun().getJson().valueToTree(state);
 			if(!newState.equals(originalJson)) {
-				run.getPfWiki().edit(STATE_PAGE, Jackson.JSON.writeValueAsString(newState), "Automatic update from paizo store");
+				run.getPfWiki().edit(STATE_PAGE, run.getPfRun().getJson().writeValueAsString(newState), "Automatic update from paizo store");
 			}
 		}
 		
@@ -204,11 +203,11 @@ public class PaizoRetriever extends DualBot {
 			var perHash=pages.stream().collect(Collectors.groupingBy(e->Hash32.hash32(e.getSku(), 1)));
 				
 			for(var e:perHash.entrySet()) {
-				var res = Jackson.JSON.createObjectNode();
+				var res = run.getPfRun().getJson().createObjectNode();
 				e.getValue().stream()
 					.sorted(Comparator.comparing(p->p.getSku()))
 					.forEach(p->{
-						var r = Jackson.JSON.createObjectNode();
+						var r = run.getPfRun().getJson().createObjectNode();
 						boolean anyVal = false;
 						for(var def : pageDefs) {
 							var val = def.getter.apply(p);
@@ -400,7 +399,7 @@ public class PaizoRetriever extends DualBot {
 				else
 					throw new IOException("Status "+resp.getCode()+", Content:\n"+content);
 			});
-			var resp = Jackson.JSON.readValue(json, RatingsModel.class);
+			var resp = run.getPfRun().getJson().readValue(json, RatingsModel.class);
 			if(resp.getResponse().getBottomlines().isEmpty()) break;
 			resp.getResponse().getBottomlines().forEach(b->res.put(Long.parseLong(b.getProductId()), b));
 		}
@@ -409,7 +408,7 @@ public class PaizoRetriever extends DualBot {
 
 	private <T> T graphQLRequest(CloseableHttpClient client, ClassicHttpRequest baseRequest, String query, Class<T> type) throws IOException {
 		var request = ClassicRequestBuilder.copy(baseRequest)
-				.setEntity(new StringEntity(Jackson.JSON.writeValueAsString(Map.of("query", query)), ContentType.APPLICATION_JSON))
+				.setEntity(new StringEntity(run.getPfRun().getJson().writeValueAsString(Map.of("query", query)), ContentType.APPLICATION_JSON))
 				.build();
 		var json = client.<String>execute(request, resp->{
 			String content = EntityUtils.toString(resp.getEntity(), StandardCharsets.UTF_8);
@@ -418,6 +417,6 @@ public class PaizoRetriever extends DualBot {
 			else
 				throw new IOException("Status "+resp.getCode()+", Content:\n"+content);
 		});
-		return Jackson.JSON.readValue(json, type);
+		return run.getPfRun().getJson().readValue(json, type);
 	}
 }

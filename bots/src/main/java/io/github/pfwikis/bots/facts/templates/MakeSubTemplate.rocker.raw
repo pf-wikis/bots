@@ -3,8 +3,9 @@
 @import static io.github.pfwikis.bots.facts.SFactsProperties.Author
 @import static io.github.pfwikis.bots.facts.SFactsProperties.Author_all
 @import static io.github.pfwikis.bots.facts.SFactsProperties.Is_subsection
+@import online.hegner.mwapigen.ttrpghistory.Site
 
-@args(SConcept parent, SConcept c)
+@args(Site site, SConcept parent, SConcept c)
 <noinclude>
 {{Bot created|VirenerusBot#Facts Master}}
 {{#template_params:
@@ -97,5 +98,5 @@
 }}
 </includeonly>
 <noinclude>
-	<templatedata>@c.generateTemplateData()</templateData>
+	<templatedata>@c.generateTemplateData(site)</templateData>
 </noinclude>

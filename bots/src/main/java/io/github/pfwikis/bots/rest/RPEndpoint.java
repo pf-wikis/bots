@@ -48,13 +48,13 @@ public abstract class RPEndpoint<T> implements Route {
 				param = Jackson.JSON_LENIENT.readValue(bytes, parameterType);
 				log.info("Requesting {} with param {}", endpoint, param);
 				var res = handle(bot, param);
-				return Jackson.JSON.writeValueAsString(res);
+				return wiki.getJson().writeValueAsString(res);
 			} catch(Exception e) {
 				Throwable potentiallySafe = e;
 				//see if there is a safe message in the cause stack to return
 				while(potentiallySafe!=null) {
 					if(potentiallySafe instanceof SafeException se) {
-						return Jackson.JSON.writeValueAsString(error(
+						return wiki.getJson().writeValueAsString(error(
 							se.getFactsPage(),
 							StringUtils.removeStart(e.getMessage(), SafeException.class.getName()+": ")
 						));

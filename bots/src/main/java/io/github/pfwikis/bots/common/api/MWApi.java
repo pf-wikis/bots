@@ -24,7 +24,6 @@ import online.hegner.mwapigen.ttrpghistory.action.responses.Page;
 import online.hegner.mwapigen.ttrpghistory.action.responses.ParseResponse;
 import online.hegner.mwapigen.ttrpghistory.action.responses.QueryResponse;
 import online.hegner.mwapigen.ttrpghistory.common.ApiResponse;
-import online.hegner.mwapigen.ttrpghistory.common.HttpTransport;
 import online.hegner.mwapigen.ttrpghistory.common.Exceptions.MissingPageException;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.MWRef;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.PageId;

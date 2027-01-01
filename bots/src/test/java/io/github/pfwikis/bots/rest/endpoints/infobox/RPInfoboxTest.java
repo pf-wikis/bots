@@ -19,6 +19,7 @@ import io.github.pfwikis.bots.common.WikiAPI;
 import io.github.pfwikis.bots.common.bots.Run.SingleRun;
 import io.github.pfwikis.bots.rest.RestProviderBot;
 import io.github.pfwikis.bots.utils.Jackson;
+import online.hegner.mwapigen.ttrpghistory.Site;
 
 class RPInfoboxTest {
 	
@@ -39,7 +40,8 @@ class RPInfoboxTest {
 	@ParameterizedTest
 	@FieldSource
 	void testInfoboxCreation(File input, File expected) throws Exception {
-		var param = Jackson.JSON.readValue(input, RPInfoboxParam.class);
+		var param = Jackson.json(Site.PF)
+				.readValue(input, RPInfoboxParam.class);
 		assertThat(param.validate()).isTrue();
 		var endpoint = new RPInfobox();
 		

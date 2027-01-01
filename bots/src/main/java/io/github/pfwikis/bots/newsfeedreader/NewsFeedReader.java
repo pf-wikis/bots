@@ -11,6 +11,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 
@@ -24,7 +25,6 @@ import io.github.pfwikis.bots.common.bots.RunContext;
 import io.github.pfwikis.bots.common.bots.SimpleBot;
 import online.hegner.mwapigen.ttrpghistory.common.NS;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
-import online.hegner.mwapigen.ttrpghistory.common.pageref.PageRef;
 
 @Parameters
 public class NewsFeedReader extends SimpleBot {
@@ -73,9 +73,9 @@ public class NewsFeedReader extends SimpleBot {
 	
 	public static boolean isTaggedRelevant(Wiki server, List<String> tags) {
 		for(var tag:tags) {
-			if(server == Wiki.SF && StringUtils.containsIgnoreCase(tag, "Starfinder"))
+			if(server == Wiki.SF && Strings.CI.contains(tag, "Starfinder"))
 				return true;
-			if(server == Wiki.PF && StringUtils.containsIgnoreCase(tag, "Pathfinder"))
+			if(server == Wiki.PF && Strings.CI.contains(tag, "Pathfinder"))
 				return true;
 		}
 		return false;
