@@ -29,7 +29,6 @@ import static io.github.pfwikis.bots.facts.SModel.MAP_SF;
 import static io.github.pfwikis.bots.facts.SModel.MINIATURES;
 import static io.github.pfwikis.bots.facts.SModel.VIDEO_GAME;
 
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -40,6 +39,7 @@ import java.util.stream.Collectors;
 import io.github.pfwikis.bots.common.Wiki;
 import io.github.pfwikis.bots.common.api.responses.SemanticSubject;
 import io.github.pfwikis.bots.facts.SModel;
+import io.github.pfwikis.bots.facts.model.PageTitleList;
 import io.github.pfwikis.bots.facts.model.SConcept;
 import io.github.pfwikis.bots.rest.endpoints.infobox.autocategorization.ACRule.RuleDoc;
 import io.github.pfwikis.bots.utils.WikitextHelper;
@@ -236,7 +236,7 @@ public enum AutoCategorizer {
 				ctx-> "Category:Images of REGION",
 				ctx-> "for each {{#property_link:Region}}",
 				ctx-> ctx.getSubject()
-					.getOr(Region, Collections.emptyList())
+					.getOr(Region, PageTitleList.EMPTY)
 					.forEach(r->ctx.addCategory("Images of "+WikitextHelper.toDisplayTitle(r)))
 			).onlyIf(ctx->ctx.has(Region));
 		
@@ -265,7 +265,7 @@ public enum AutoCategorizer {
 				ctx-> "[[:Category:Licensed board games]]",
 				ctx-> "if {{#property_link:Publisher}} does not contain [[Paizo Inc.]]",
 				ctx-> {
-					if(ctx.getSubject().getOr(Publisher, Collections.emptyList()).stream().noneMatch(p->p.getName().equals("Paizo Inc."))) {
+					if(ctx.getSubject().getOr(Publisher, PageTitleList.EMPTY).stream().noneMatch(p->p.getName().equals("Paizo Inc."))) {
 						ctx.addCategory("Licensed board games");
 					}
 				}
@@ -344,7 +344,7 @@ public enum AutoCategorizer {
 				ctx-> "as set on the Series Facts page; see [[#Details|Details]]",
 				ctx-> {
 					for(var e:ctx.getSubject().get(Series)) {
-						var cat = ctx.getSeries2Category().get(e);
+						var cat = ctx.getSeries2Category().get(e.getTitle());
 						if(cat != null)
 							ctx.addCategory(cat);
 					}

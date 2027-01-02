@@ -17,6 +17,7 @@ import io.github.pfwikis.bots.common.api.MWApiCache;
 import io.github.pfwikis.bots.common.api.responses.SemanticAsk;
 import io.github.pfwikis.bots.common.api.responses.SemanticAsk.Result;
 import io.github.pfwikis.bots.common.api.responses.UserByMail;
+import io.github.pfwikis.bots.facts.model.PageTitleList;
 import io.github.pfwikis.bots.utils.SimpleCache.CacheId;
 import lombok.Getter;
 import lombok.experimental.Delegate;
@@ -163,10 +164,10 @@ public class WikiAPI implements PageIdResolver {
 		return wiki.exists(page);
 	}
 
-	public List<PageTitle> getCategories(MWRef page) {
+	public PageTitleList getCategories(MWRef page) {
 		var categories = wiki.getPageProperties(page, QueryCategories.create()).getCategories();
-		if(categories == null) return Collections.emptyList();
-		return categories.stream().map(Category::getPage).toList();
+		if(categories == null) return PageTitleList.EMPTY;
+		return new PageTitleList(categories.stream().map(Category::getPage).toList());
 	}
 	
 	public List<User> getAdmins() {
@@ -303,8 +304,8 @@ public class WikiAPI implements PageIdResolver {
 				var b = ImmutableMap.<MWTitle, MWTitle>builder();
 				for(var r:res) {
 					b.put(
-							r.getPrintouts().series().getPage(),
-							r.getPrintouts().category().getPage()
+						r.getPrintouts().series().getPage().getTitle(),
+						r.getPrintouts().category().getPage().getTitle()
 					);
 				}
 				return b.build();

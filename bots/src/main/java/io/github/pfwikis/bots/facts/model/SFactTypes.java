@@ -108,19 +108,19 @@ public class SFactTypes {
 			return STRING.configureFormField(prop);
 		};
 	};
-	public static final SFactType<List<PageTitle>> PAGE_LIST = new SFactType<>(
+	public static final SFactType<PageTitleList> PAGE_LIST = new SFactType<>(
 			"PAGE_LIST",
 			SMWPropertyType.PAGE,
 			"string",
 			"{{#arraymap:$v|;|~|{{a|~}}}}"
 	) {
 		@Override
-		public String wikitextToStoreFact(SProperty<List<PageTitle>> p, String v) {
+		public String wikitextToStoreFact(SProperty<PageTitleList> p, String v) {
 			return v+"|+sep=;";
 		}
 		
 		@Override
-		public String toInfoboxDisplay(List<PageTitle> v) {
+		public String toInfoboxDisplay(PageTitleList v) {
 			return VALUE_LIST.toInfoboxDisplay(Lists.transform(v, e->PAGE.toInfoboxDisplay(e)));
 		}
 
@@ -129,10 +129,10 @@ public class SFactTypes {
 			return "|input type=tokens|delimiter=;";
 		};
 		
-		public List<PageTitle> convertToJava(List<Object> values) {
-			return values.stream()
+		public PageTitleList convertToJava(List<Object> values) {
+			return new PageTitleList(values.stream()
 				.map(PageTitle.class::cast)
-				.toList();
+				.toList());
 		};
 	};
 	public static final SFactType<List<String>> VALUE_LIST = new SFactType<>(
@@ -171,29 +171,29 @@ public class SFactTypes {
 			return "|input type=tokens|delimiter=;";
 		};
 	};
-	public static final SFactType<List<PageTitle>> PAGE_LIST_ORDERED = new SFactType<>(
+	public static final SFactType<PageTitleList> PAGE_LIST_ORDERED = new SFactType<>(
 			"PAGE_LIST_ORDERED",
 			SMWPropertyType.PAGE,
 			"string",
 			"{{#arraymap:$v|;|~|{{a|~}}}}"
 	) {
 		@Override
-		public String toInfoboxDisplay(List<PageTitle> v) {
+		public String toInfoboxDisplay(PageTitleList v) {
 			return PAGE_LIST.toInfoboxDisplay(v);
 		}
 		
 		@Override
-		public String wikitextBeforeStoringFact(SProperty<List<PageTitle>> p) {
+		public String wikitextBeforeStoringFact(SProperty<PageTitleList> p) {
 			return "<span class=\"hidden\">{{#counter: "+p.getName()+"-order-counter|set=0}}</span>";
 		}
 		
 		@Override
-		public String wikitextToStoreFact(SProperty<List<PageTitle>> p, String v) {
+		public String wikitextToStoreFact(SProperty<PageTitleList> p, String v) {
 			return "{{#arraymap:"+v+"|;|~|~;{{#counter: "+p.getName()+"-order-counter}}|§}}|+sep=§";
 		}
 		
 		@Override
-		public String wikitextToQuery(SProperty<List<PageTitle>> prop) {
+		public String wikitextToQuery(SProperty<PageTitleList> prop) {
 			return ".Ordered_value";
 		}
 
@@ -202,8 +202,8 @@ public class SFactTypes {
 			return "|input type=tokens|delimiter=;";
 		}
 		
-		public List<PageTitle> convertToJava(List<Object> values) {
-			return values.stream()
+		public PageTitleList convertToJava(List<Object> values) {
+			return new PageTitleList(values.stream()
 				.<Pair<Integer, PageTitle>>flatMap(o-> {
 					if(o instanceof SemanticSubject ss && ss.has(Order) && ss.has(Ordered_value)) {
 						return Stream.of(Pair.of(ss.get(Order), ss.get(Ordered_value)));
@@ -215,7 +215,7 @@ public class SFactTypes {
 				})
 				.sorted()
 				.map(p->p.getRight())
-				.toList();
+				.toList());
 		};
 	};
 	public static final SFactType<String> MULTILINE_WIKITEXT = new SFactType<>(

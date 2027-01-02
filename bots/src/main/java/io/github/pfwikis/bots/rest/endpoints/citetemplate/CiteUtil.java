@@ -30,7 +30,7 @@ public class CiteUtil {
 	}
 
 	public static boolean isCiteable(PageTitle type) {
-		return TYPES_WITH_CITE.contains(type);
+		return TYPES_WITH_CITE.contains(type.getTitle());
 	}
 
 	public static boolean isCiteable(SConcept c) {

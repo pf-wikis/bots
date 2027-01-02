@@ -14,6 +14,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import io.github.pfwikis.bots.facts.model.SConcept;
 import io.github.pfwikis.bots.facts.model.SMWPropertyType;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.Setter;
 import online.hegner.mwapigen.ttrpghistory.Site;
 import online.hegner.mwapigen.ttrpghistory.common.AnyJson;
@@ -24,6 +25,7 @@ import tools.jackson.databind.annotation.JsonDeserialize;
 import tools.jackson.databind.util.StdConverter;
 
 @Data
+@EqualsAndHashCode(callSuper = true)
 public class SemanticSubject extends AnyJson implements SemanticObject, Comparable<SemanticSubject> {
 	
 	private PageTitle subject;
@@ -131,7 +133,7 @@ public class SemanticSubject extends AnyJson implements SemanticObject, Comparab
 			if(value.item.isNull())
 				return null;
 			return value.type.convertToJava(
-					(Site)ctxt.findInjectableValue(Site.class, null, null, false, false),
+					(Site)ctxt.findInjectableValue(Site.class.getName(), null, null, false, false),
 					value.item
 			);
 	    }

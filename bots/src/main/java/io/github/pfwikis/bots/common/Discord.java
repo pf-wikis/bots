@@ -9,7 +9,7 @@ import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
-import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 
 import com.google.common.primitives.Ints;
@@ -82,7 +82,7 @@ public class Discord implements Closeable {
 	}
 	
 	public static String wikiLink(Wiki wiki, String linkText, String wikiRelativeURL) {
-		return MarkdownUtil.maskedLink(linkText, StringUtils.prependIfMissing(wikiRelativeURL.replace(' ', '_'), wiki.getSite().getBaseURL()));
+		return MarkdownUtil.maskedLink(linkText, Strings.CS.prependIfMissing(wikiRelativeURL.replace(' ', '_'), wiki.getSite().getBaseURL()));
 	}
 
 	public void reportException(Bot<?> bot, Exception e) {

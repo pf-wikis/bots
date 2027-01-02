@@ -5,7 +5,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 
 import com.beust.jcommander.Parameters;
 
@@ -66,8 +66,8 @@ public class AssistantTaskGiver extends SimpleBot {
 			else {
 				sb.append(errors.stream()
 						.map(c->c.getName())
-						.map(c->StringUtils.removeStart(c, "Pages "))
-						.map(c->StringUtils.removeStart(c, "with "))
+						.map(c->Strings.CS.removeStart(c, "Pages "))
+						.map(c->Strings.CS.removeStart(c, "with "))
 						.collect(Collectors.joining(", ")));
 			}
 			sb.append("\n");

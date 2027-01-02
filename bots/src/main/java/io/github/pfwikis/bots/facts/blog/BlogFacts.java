@@ -9,6 +9,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.jsoup.Jsoup;
 
 import com.beust.jcommander.Parameters;
@@ -73,7 +74,7 @@ public class BlogFacts extends SimpleBot {
 					if(byline != null)
 						authors = byline.getElementsByClass("name").stream()
 							.map(e->e.text())
-							.map(a->StringUtils.removeEnd(a.trim(), ",").trim())
+							.map(a->Strings.CS.removeEnd(a.trim(), ",").trim())
 							.map(a->a.contains("(")?a.substring(0, a.indexOf('(')).trim():a)
 							.filter(StringUtils::isNotBlank)
 							.collect(Collectors.joining(";"));

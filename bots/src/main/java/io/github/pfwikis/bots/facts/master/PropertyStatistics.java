@@ -31,7 +31,6 @@ public class PropertyStatistics extends SimpleBot implements ScatteredRunnableBo
 
 	@Override
 	public void run(RunContext ctx) throws IOException, InterruptedException {
-		StringNode sn = null;
 		var props = run.getWiki().getPagesInNamespace(NS.PROPERTY);
 		for(var prop:props) {
 			if(ctx.getScatterShard() instanceof Shard shard && prop.getTitle().hashCode()%10 != shard.hashModulo) {
@@ -68,7 +67,7 @@ public class PropertyStatistics extends SimpleBot implements ScatteredRunnableBo
 			var sb = new StringBuilder();
 			sb.append("<noinclude>{{Bot created|VirenerusBot|This template is automatically created from [[Created from::Property:"+name+"]].}}</noinclude>");
 			if(counts.entrySet().size()>50) {
-				sb.append("This property has "+counts.entrySet().size()+" different values. The following are the 50 most common ones.\n");
+				sb.append("This property has "+round(counts.entrySet().size())+" different values. The following are the 50 most common ones.\n");
 			}
 			else {
 				sb.append("A count of the unique properties:\n");
@@ -91,6 +90,15 @@ public class PropertyStatistics extends SimpleBot implements ScatteredRunnableBo
 		}
 	}
 	
+	private String round(int size) {
+		if(size < 50) return Integer.toString(size);
+		if(size < 100) return "<100";
+		if(size < 1000) return "hundreds of";
+		if(size < 10_000) return "thousands of";
+		if(size < 100_000) return "tenthousands of";
+		return "too many (10^"+((int)Math.log10(size))+")";
+	}
+
 	private String countToRange(int count) {
 		if(count <= 1)
 			return Integer.toString(count);

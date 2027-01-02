@@ -127,7 +127,7 @@ public class MapPreviewImages extends SimpleBot {
 	private void generateImage(RemoteWebDriver driver, long mapLastMod, String filename, TargetSize targetSize, String script) throws IOException {
 		File result = new File(DIR, filename);
 		long lastMod = result.lastModified();
-		if(lastMod>=mapLastMod && false) {
+		if(lastMod>=mapLastMod) {
 			log.info("No change: {}",filename);
 			return;
 		}

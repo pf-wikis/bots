@@ -58,7 +58,7 @@ public class Maintenance extends SimpleBot {
 			var fromPattern = Pattern.quote(from.getNs().getPrefix())+fromTitlePattern;
 			
 			//temporary workaround until manually resolved
-			if(from.equals(MWTitle.of(NS.TEMPLATE, "Iconic"))) continue;
+			if(from.getTitle().equals(MWTitle.of(NS.TEMPLATE, "Iconic"))) continue;
 			var to = red.getDatabaseResult().getPageTitle();
 			
 			var uses = new HashSet<PageRef>(run.getWiki().getImageUsage(from));

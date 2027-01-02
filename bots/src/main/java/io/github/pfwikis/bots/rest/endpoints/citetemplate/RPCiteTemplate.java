@@ -23,6 +23,7 @@ import com.google.common.primitives.Ints;
 
 import io.github.pfwikis.bots.common.api.responses.SemanticSubject;
 import io.github.pfwikis.bots.facts.SModel;
+import io.github.pfwikis.bots.facts.model.PageTitleList;
 import io.github.pfwikis.bots.rest.RPEndpoint;
 import io.github.pfwikis.bots.rest.RestProviderBot;
 import io.github.pfwikis.bots.rest.SafeException;
@@ -113,15 +114,15 @@ public class RPCiteTemplate extends RPEndpoint<RPCiteParam> {
 
 	private List<PageTitle> sortAuthors(SemanticSubject subject) {
 		List<PageTitle> result = new ArrayList<>();
-		subject.getOr(Primary_author, Collections.emptyList()).stream()
+		subject.getOr(Primary_author, PageTitleList.EMPTY).stream()
 			.filter(v->!result.contains(v))
 			.forEachOrdered(result::add);
 		
-		subject.getOr(Author, Collections.emptyList()).stream()
+		subject.getOr(Author, PageTitleList.EMPTY).stream()
 			.filter(v->!result.contains(v))
 			.forEachOrdered(result::add);
 
-		subject.getOr(Author_all, Collections.emptyList()).stream()
+		subject.getOr(Author_all, PageTitleList.EMPTY).stream()
 			.sorted(Comparator.comparing(PageTitle::getName))
 			.filter(v->!result.contains(v))
 			.forEachOrdered(result::add);

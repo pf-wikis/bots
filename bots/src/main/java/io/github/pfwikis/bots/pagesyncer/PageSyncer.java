@@ -47,7 +47,7 @@ public class PageSyncer extends DualBot implements RunOnPageBot {
 	@Override
 	public void run(RunContext ctx) throws Exception {
 		if(ctx.getPage() != null) {
-			runOnPage(ctx.getPage().toTitle(run.getPfRun().getWiki()));
+			runOnPage(ctx.getPage().toTitle(run.getPfRun().getWiki()).getTitle());
 			return;
 		}
 		var toSyncPages = run.getPfWiki().getPagesInCategory(SYNCED_CAT, NAMESPACES);
@@ -102,7 +102,7 @@ public class PageSyncer extends DualBot implements RunOnPageBot {
 			runOnPage(MWTitle.of(page+"/doc"));
 		
 		if(!ArrayUtils.contains(NAMESPACES, page.getNs())) return;		
-		if(run.getPfWiki().getCategories(page).stream().noneMatch(c->c.equals(SYNCED_CAT))) return;
+		if(run.getPfWiki().getCategories(page).stream().noneMatch(c->c.getTitle().equals(SYNCED_CAT))) return;
 		
 		if(page.getName().endsWith("/doc"))
 			page = MWTitle.of(page.getName().substring(0, page.getName().length()-4));

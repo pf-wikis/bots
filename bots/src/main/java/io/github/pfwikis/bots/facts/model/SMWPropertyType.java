@@ -16,7 +16,9 @@ import io.github.pfwikis.bots.common.api.responses.SemanticAsk.WikiDate;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import online.hegner.mwapigen.ttrpghistory.Site;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.PageRef;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.PageTitle;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.NumericNode;
 import tools.jackson.databind.node.StringNode;
@@ -107,8 +109,12 @@ public enum SMWPropertyType {
 		"Page"
 	) {
 		@Override
-		public PageRef convertToJava(Site site, JsonNode v) {
-			return PageRef.fromJson(site, null, v);
+		public PageTitle convertToJava(Site site, JsonNode v) {
+			if(v == null || v.isNull() || v.isMissingNode())
+				return null;
+			if(!v.isString())
+				throw new IllegalArgumentException("Can't deserialize "+v+" as a page");
+			return PageRef.of(site, MWTitle.fromSemanticId(v.stringValue()));
 		}
 	},
     QUANTITY(

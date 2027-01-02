@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.stream.Stream;
 
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 
 import io.github.pfwikis.bots.facts.SFactsProperties;
 import io.github.pfwikis.bots.facts.SUtilProperties;
@@ -99,16 +100,16 @@ public class SProperty<JType> {
 
 	public String configureFormField() {
 		var conf = factType.configureFormField(this);
-		if(StringUtils.startsWith(suggestValuesFrom, "Category:")) {
+		if(Strings.CS.startsWith(suggestValuesFrom, "Category:")) {
 			conf+="|values from category="+suggestValuesFrom.substring(9);
 		}
-		else if(StringUtils.startsWith(suggestValuesFrom, "Namespace:")) {
+		else if(Strings.CS.startsWith(suggestValuesFrom, "Namespace:")) {
 			conf+="|values from namespace="+suggestValuesFrom.substring(10);
 		}
-		else if(StringUtils.startsWith(suggestValuesFrom, "Property:")) {
+		else if(Strings.CS.startsWith(suggestValuesFrom, "Property:")) {
 			conf+="|values from property="+suggestValuesFrom.substring(9);
 		}
-		else if(StringUtils.startsWith(suggestValuesFrom, "Values:")) {
+		else if(Strings.CS.startsWith(suggestValuesFrom, "Values:")) {
 			conf+="|values="+suggestValuesFrom.substring(7);
 		}
 		

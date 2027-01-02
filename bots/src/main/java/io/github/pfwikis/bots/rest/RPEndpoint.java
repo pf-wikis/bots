@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 
 import io.github.pfwikis.bots.common.Wiki;
 import io.github.pfwikis.bots.scheduler.Scheduler;
@@ -18,7 +18,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.Singular;
 import lombok.extern.slf4j.Slf4j;
-import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitleLike;
 import spark.Request;
 import spark.Response;
 import spark.Route;
@@ -56,7 +56,7 @@ public abstract class RPEndpoint<T> implements Route {
 					if(potentiallySafe instanceof SafeException se) {
 						return wiki.getJson().writeValueAsString(error(
 							se.getFactsPage(),
-							StringUtils.removeStart(e.getMessage(), SafeException.class.getName()+": ")
+							Strings.CS.removeStart(e.getMessage(), SafeException.class.getName()+": ")
 						));
 					}
 					potentiallySafe = potentiallySafe.getCause();
@@ -85,13 +85,13 @@ public abstract class RPEndpoint<T> implements Route {
 		
 	}
 	
-	protected RPResult error(MWTitle factsPage, String cause, String... extraCategories) {
+	protected RPResult error(MWTitleLike factsPage, String cause, String... extraCategories) {
 		var sb = new StringBuilder()
 				.append("{{Error|")
 				.append(cause)
 				.append("}}");
 		for(var cat:extraCategories) {
-			sb.append("[[").append(StringUtils.prependIfMissing(cat, "Category")).append("]]");
+			sb.append("[[").append(Strings.CS.prependIfMissing(cat, "Category")).append("]]");
 		}
 		return RPResult.builder()
 			.block(new RPBlock(RPBlockType.WIKITEXT, sb.toString()))
@@ -113,7 +113,7 @@ public abstract class RPEndpoint<T> implements Route {
 		@Singular
 		private List<RPBlock> blocks;
 		@Singular("dependency")
-		private List<MWTitle> dependsOn;
+		private List<MWTitleLike> dependsOn;
 		private String headItem;
 		private Object data;
 	}

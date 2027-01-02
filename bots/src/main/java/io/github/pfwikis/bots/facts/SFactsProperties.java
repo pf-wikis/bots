@@ -9,6 +9,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import io.github.pfwikis.bots.facts.model.PageTitleList;
 import io.github.pfwikis.bots.facts.model.SConcept;
 import io.github.pfwikis.bots.facts.model.SFactTypes;
 import io.github.pfwikis.bots.facts.model.SProperty;
@@ -28,7 +29,7 @@ public class SFactsProperties {
 			"Area",
 			SFactTypes.DECIMAL)
 			.setDescription("An area in square miles.");
-	public static final SProperty<List<PageTitle>> Artist = new SProperty<>(
+	public static final SProperty<PageTitleList> Artist = new SProperty<>(
 		"Artist",
 		SFactTypes.PAGE_LIST)
 		.setSuggestValuesFrom("Category:Artists")
@@ -37,7 +38,7 @@ public class SFactsProperties {
 		"Aspect ratio",
 		SFactTypes.DECIMAL)
 		.setDescription("An aspect ratio in width/height.");
-	public static final SProperty<List<PageTitle>> Editor = new SProperty<>(
+	public static final SProperty<PageTitleList> Editor = new SProperty<>(
 		"Editor",
 		SFactTypes.PAGE_LIST)
 		.setSuggestValuesFrom("Category:Real-world people")
@@ -46,12 +47,12 @@ public class SFactsProperties {
 		"Audio type",
 		SFactTypes.STRING)
 		.setDescription("The type of audio product.");
-	public static final SProperty<List<PageTitle>> Author_all = new SProperty<>(
+	public static final SProperty<PageTitleList> Author_all = new SProperty<>(
 		"Author all",
 		SFactTypes.PAGE_LIST)
 		.setGenerateWikitext("{{{Author|}}};{{{Primary author|}}}")
 		.setDescription("This entity is automatically filled with all authors, section authors and primary authors.");
-	public static final SProperty<List<PageTitle>> Author = new SProperty<>(
+	public static final SProperty<PageTitleList> Author = new SProperty<>(
 		"Author",
 		SFactTypes.PAGE_LIST_ORDERED)
 		.setSuggestValuesFrom("Category:Authors")
@@ -95,7 +96,7 @@ public class SFactsProperties {
 		"Chapters",
 		SFactTypes.INTEGER)
 		.setDescription("The number of chapters.");
-	public static final SProperty<List<PageTitle>> Composer = new SProperty<>(
+	public static final SProperty<PageTitleList> Composer = new SProperty<>(
 		"Composer",
 		SFactTypes.PAGE_LIST)
 		.setSuggestValuesFrom("Category:Real-world people")
@@ -128,12 +129,12 @@ public class SFactsProperties {
 		"Description",
 		SFactTypes.MULTILINE_WIKITEXT)
 		.setDescription("A wikitext description of the entity.");
-	public static final SProperty<List<PageTitle>> Designer = new SProperty<>(
+	public static final SProperty<PageTitleList> Designer = new SProperty<>(
 		"Designer",
 		SFactTypes.PAGE_LIST)
 		.setSuggestValuesFrom("Category:Real-world people")
 		.setDescription("The designer working on this product.");
-	public static final SProperty<List<PageTitle>> Developer = new SProperty<>(
+	public static final SProperty<PageTitleList> Developer = new SProperty<>(
 		"Developer",
 		SFactTypes.PAGE_LIST)
 		.setSuggestValuesFrom("Category:Real-world people")
@@ -150,12 +151,12 @@ public class SFactsProperties {
 		"Grid",
 		SFactTypes.STRING)
 		.setDescription("The type of grid used in this product.");
-	public static final SProperty<List<PageTitle>> Director = new SProperty<>(
+	public static final SProperty<PageTitleList> Director = new SProperty<>(
 		"Director",
 		SFactTypes.PAGE_LIST)
 		.setSuggestValuesFrom("Category:Real-world people")
 		.setDescription("The directory working on this product.");
-	public static final SProperty<List<PageTitle>> Main_book = new SProperty<>(
+	public static final SProperty<PageTitleList> Main_book = new SProperty<>(
 		"Main book",
 		SFactTypes.PAGE_LIST) {
 			public List<SProperty<?>> generateProperties(SConcept c, SConcept parent) {
@@ -202,13 +203,13 @@ public class SFactsProperties {
 		SFactTypes.STRING)
 		.setAutocompleteDisabled(true)
 		.setDescription("A link to all the erratas related to this book.");
-	public static final SProperty<List<PageTitle>> Fact_type = new SProperty<>(
+	public static final SProperty<PageTitleList> Fact_type = new SProperty<>(
 		"Fact type",
 		SFactTypes.PAGE_LIST)
 		.setGenerateWikitext("unknown")
 		.setRequired(true)
 		.setDescription("The type of fact represented by this entity. This should be a reference to the template that created it.");
-	public static final SProperty<List<PageTitle>> Follows = new SProperty<>(
+	public static final SProperty<PageTitleList> Follows = new SProperty<>(
 		"Follows",
 		SFactTypes.PAGE_LIST)
 		.setSuggestValuesFrom("Namespace:Main")
@@ -259,7 +260,7 @@ public class SFactsProperties {
 	public static final SProperty<String> Id = new SProperty<>(
 			"Id",
 			SFactTypes.STRING);
-	public static final SProperty<List<PageTitle>> Includes_work = new SProperty<>(
+	public static final SProperty<PageTitleList> Includes_work = new SProperty<>(
 		"Includes work",
 		SFactTypes.PAGE_LIST)
 		.setDescription("Other works that are included in this collection.");
@@ -290,7 +291,7 @@ public class SFactsProperties {
 		"Level range start",
 		SFactTypes.INTEGER)
 		.setDescription("This adventure is supposed to be started at this level '''or''' this society adventure can be played in a range starting with this level.");
-	public static final SProperty<List<PageTitle>> Location = new SProperty<>(
+	public static final SProperty<PageTitleList> Location = new SProperty<>(
 		"Location",
 		SFactTypes.PAGE_LIST)
 		.setDescription("This adventures features the location in a meaningful way.");
@@ -320,7 +321,7 @@ public class SFactsProperties {
 		.setAutocompleteDisabled(true)
 		.setDescription("The general name of an entity. This is used for many different types.")
 		.setRequired(true);
-	public static final SProperty<List<PageTitle>> Narrator = new SProperty<>(
+	public static final SProperty<PageTitleList> Narrator = new SProperty<>(
 		"Narrator",
 		SFactTypes.PAGE_LIST)
 		.setSuggestValuesFrom("Category:Real-world people")
@@ -335,7 +336,7 @@ public class SFactsProperties {
 		"Pages",
 		SFactTypes.INTEGER)
 		.setDescription("The number of pages in this book.");
-	public static final SProperty<List<PageTitle>> Performer = new SProperty<>(
+	public static final SProperty<PageTitleList> Performer = new SProperty<>(
 		"Performer",
 		SFactTypes.PAGE_LIST)
 		.setSuggestValuesFrom("Category:Actors (real world)")
@@ -344,7 +345,7 @@ public class SFactsProperties {
 		"Platforms",
 		SFactTypes.STRING)
 		.setDescription("The platforms that are supported for this product.");
-	public static final SProperty<List<PageTitle>> Precedes = new SProperty<>(
+	public static final SProperty<PageTitleList> Precedes = new SProperty<>(
 		"Precedes",
 		SFactTypes.PAGE_LIST)
 		.setSuggestValuesFrom("Namespace:Main")
@@ -356,7 +357,7 @@ public class SFactsProperties {
 		.setDescription("The price of this release. Should be in the form \"$4.99\".")
 		//.setAllowsPattern("^(Free|[$€]\\d+(.\\d+)?)$")
 		.setDefaultValue("{{#if:{{{Pubcode|}}}|{{Paizo store|price|{{{Pubcode}}}}}}}");
-	public static final SProperty<List<PageTitle>> Primary_author = new SProperty<>(
+	public static final SProperty<PageTitleList> Primary_author = new SProperty<>(
 		"Primary author",
 		SFactTypes.PAGE_LIST_ORDERED) {
 			public List<SProperty<?>> generateProperties(SConcept c, SConcept parent) {
@@ -366,12 +367,12 @@ public class SFactsProperties {
 		.setSuggestValuesFrom("Category:Authors")
 		.setFormNote("Only set this if there are authors on the cover and they are different from <code>Authors</code>")
 		.setDescription("This entity was written by the given Person. This property can appear multiple times to indicate multiple authors. Compared to the Author property this should be credited on the cover page.");
-	public static final SProperty<List<PageTitle>> Producer = new SProperty<>(
+	public static final SProperty<PageTitleList> Producer = new SProperty<>(
 		"Producer",
 		SFactTypes.PAGE_LIST)
 		.setSuggestValuesFrom("Category:Real-world people")
 		.setDescription("The producer working on this product.");
-	public static final SProperty<List<PageTitle>> Programmer = new SProperty<>(
+	public static final SProperty<PageTitleList> Programmer = new SProperty<>(
 		"Programmer",
 		SFactTypes.PAGE_LIST)
 		.setSuggestValuesFrom("Category:Real-world people")
@@ -408,7 +409,7 @@ public class SFactsProperties {
 			"Has pubcode",
 			SFactTypes.BOOLEAN)
 			.setDescription("If any of the releases of this product have a pubcode");
-	public static final SProperty<List<PageTitle>> Publisher = new SProperty<>(
+	public static final SProperty<PageTitleList> Publisher = new SProperty<>(
 		"Publisher",
 		SFactTypes.PAGE_LIST)
 		.setFormNote("Typically Paizo Inc.")
@@ -428,7 +429,7 @@ public class SFactsProperties {
 		SFactTypes.DECIMAL)
 		.setDescription("The number of ratings of the product in the paizo store.")
 		.setGenerateWikitext("{{#if:{{{Pubcode|}}}|{{Paizo store|number of ratings|{{{Pubcode}}}}}}}");
-	public static final SProperty<List<PageTitle>> Region = new SProperty<>(
+	public static final SProperty<PageTitleList> Region = new SProperty<>(
 		"Region",
 		SFactTypes.PAGE_LIST)
 		.setSuggestValuesFrom("Category:Locations")
@@ -524,7 +525,7 @@ public class SFactsProperties {
 		"Serialized",
 		SFactTypes.STRING)
 		.setDescription("If the contents were serialized, note the month and year of both the start and end of serialization.");
-	public static final SProperty<List<PageTitle>> Series = new SProperty<>(
+	public static final SProperty<PageTitleList> Series = new SProperty<>(
 		"Series",
 		SFactTypes.PAGE_LIST)
 		.setSuggestValuesFrom("Namespace:Main")
@@ -561,7 +562,7 @@ public class SFactsProperties {
 		SFactTypes.STRING)
 		.setFormNote("This should be a simple name for the general website, not the specific url.")
 		.setDescription("The name of the website referenced.");
-	public static final SProperty<List<PageTitle>> Writer = new SProperty<>(
+	public static final SProperty<PageTitleList> Writer = new SProperty<>(
 		"Writer",
 		SFactTypes.PAGE_LIST)
 		.setSuggestValuesFrom("Category:Real-world people")
@@ -605,11 +606,11 @@ public class SFactsProperties {
 		}
 		.setDescription("The ID of an adventure typically within society play. Typically 'season-issue'.")
 		.setAllowsPattern("^[0-9]+(-[0-9a-zA-Z ]+)?$");
-	public static final SProperty<List<PageTitle>> Metaplot = new SProperty<>(
+	public static final SProperty<PageTitleList> Metaplot = new SProperty<>(
 		"Metaplot",
 		SFactTypes.PAGE_LIST)
 		.setDescription("The metaplot this adventure is a part of.");
-	public static final SProperty<List<PageTitle>> Faction = new SProperty<>(
+	public static final SProperty<PageTitleList> Faction = new SProperty<>(
 		"Faction",
 		SFactTypes.PAGE_LIST)
 		.setDescription("A list of the factions represented in this adventure.");
@@ -618,7 +619,7 @@ public class SFactsProperties {
 		SFactTypes.VALUE_LIST)
 		.setDescription("The Society tags that apply to this adventure.")
 		.setSuggestValuesFrom("Property:Society tag");
-	public static final SProperty<List<PageTitle>> Adventure_contact = new SProperty<>(
+	public static final SProperty<PageTitleList> Adventure_contact = new SProperty<>(
 		"Adventure contact",
 		SFactTypes.PAGE_LIST)
 		.setDescription("The contact/quest giver/Venture-captain of this adventure.");

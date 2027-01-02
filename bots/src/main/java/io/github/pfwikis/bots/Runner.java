@@ -7,7 +7,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.slf4j.MDC;
 
 import com.beust.jcommander.IDefaultProvider;
@@ -37,7 +37,7 @@ public class Runner {
 			
 			@Override
 			public String getDefaultValueFor(String optionName) {
-				var name = StringUtils.removeStart(optionName, "--");
+				var name = Strings.CS.removeStart(optionName, "--");
 				var ucName = CaseFormat.LOWER_CAMEL.converterTo(CaseFormat.UPPER_UNDERSCORE).convert(name);
 				var def = System.getenv("BOT_"+ucName);
 				if(def != null && loggedDefaults.add(name))
