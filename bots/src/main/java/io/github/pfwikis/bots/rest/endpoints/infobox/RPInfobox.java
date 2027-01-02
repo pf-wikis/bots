@@ -54,6 +54,7 @@ public class RPInfobox extends RPEndpoint<RPInfoboxParam> {
 		matchingConcepts.removeIf(c->!subject.hasConcept(c));
 		matchingConcepts.removeAll(matchingConcepts.stream().flatMap(c->c.getMerges().stream()).toList());
 		return RockerHelper.makeWikitext(MakeInfoboxTemplate.template(
+				bot.getRun().getWiki(),
 				bot.getRun().getServer(),
 				matchingConcepts,
 				subject,

@@ -1,6 +1,7 @@
 package io.github.pfwikis.bots.rest.endpoints.infobox;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -52,6 +53,7 @@ class RPInfoboxTest {
 		when(bot.getRun()).thenReturn(run);
 		when(run.getServer()).thenReturn(Wiki.PF);
 		when(run.getWiki()).thenReturn(api);
+		when(run.getWiki().getDisplayTitle(any())).then(inv->inv.getArguments()[0].toString());
 		
 		var result = endpoint.generateResult(bot, param);
 		assertThat(result).isEqualTo(Files.readString(expected.toPath()));

@@ -27,6 +27,7 @@ import online.hegner.mwapigen.ttrpghistory.action.responses.QueryResponse;
 import online.hegner.mwapigen.ttrpghistory.common.ApiResponse;
 import online.hegner.mwapigen.ttrpghistory.common.Exceptions.MissingPageException;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.MWRef;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitleLike;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.PageId;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.PageIdResolver;
 import tools.jackson.databind.JavaType;
@@ -116,5 +117,10 @@ public class MWApi implements PageIdResolver {
 	@SneakyThrows
 	public <T> RequestResult<T> complexRun(MainActionModule<?> action, String mappedField, JavaType type) {
 		return api.action().complexRun(action, mappedField, type);
+	}
+
+	@SneakyThrows
+	public String getDisplayTitle(MWTitleLike p) {
+		return api.action().getDisplayTitle(p);
 	}
 }

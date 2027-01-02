@@ -6,6 +6,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import io.github.pfwikis.bots.common.Wiki;
+import io.github.pfwikis.bots.common.WikiAPI;
 import io.github.pfwikis.bots.common.api.responses.SemanticSubject;
 import io.github.pfwikis.bots.facts.model.SConcept;
 import io.github.pfwikis.bots.facts.model.SProperty;
@@ -17,6 +18,7 @@ import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
 @Getter
 @RequiredArgsConstructor
 public class ACContext {
+	private final WikiAPI api;
 	private final Wiki wiki;
 	private final SConcept concept;
 	private final SemanticSubject subject;

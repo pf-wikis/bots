@@ -57,7 +57,7 @@ public class FactsTemplates extends SimpleBot {
 				+ "Use the discussion page here instead.\n\n"
 				+ "For reference, the actual code of the autocategorization is ["
 				+ Meta.urlTo(AutoCategorizer.class)+" here].\n\n"
-				+ AutoCategorizer.generateDocs(run.getServer(), run.getWiki().getSeries2Category()),
+				+ AutoCategorizer.generateDocs(run.getWiki(), run.getServer(), run.getWiki().getSeries2Category()),
 				"Update auto categorization documentation"
 			);
 	}

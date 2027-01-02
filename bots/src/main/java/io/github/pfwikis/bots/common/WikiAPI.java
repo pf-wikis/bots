@@ -62,6 +62,7 @@ import online.hegner.mwapigen.ttrpghistory.common.NS;
 import online.hegner.mwapigen.ttrpghistory.common.UserGroup;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.MWRef;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
+import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitleLike;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.PageIdResolver;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.PageRefFull;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.PageTitle;
@@ -418,6 +419,10 @@ public class WikiAPI implements PageIdResolver {
 		wiki.run(Userrights.create()
 			.user(u.getName())
 			.add(group));
+	}
+
+	public String getDisplayTitle(MWTitleLike p) {
+		return wiki.getDisplayTitle(p);
 	}
 	
 	/*

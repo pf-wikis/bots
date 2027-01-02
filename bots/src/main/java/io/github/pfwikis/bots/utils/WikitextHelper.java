@@ -4,6 +4,7 @@ import java.util.Objects;
 
 import org.apache.commons.lang3.StringUtils;
 
+import io.github.pfwikis.bots.common.WikiAPI;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitleLike;
 
 public class WikitextHelper {
@@ -54,8 +55,4 @@ public class WikitextHelper {
 		}
 	}
 
-	public static String toDisplayTitle(MWTitleLike p) {
-		//replace this with a cached lookup
-		return "{{#getdisplaytitle:"+p.toFullTitle()+"}}";
-	}
 }
