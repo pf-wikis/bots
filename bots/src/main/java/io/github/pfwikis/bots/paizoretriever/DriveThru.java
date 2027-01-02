@@ -20,6 +20,7 @@ import io.github.pfwikis.bots.utils.Hash32;
 import io.github.pfwikis.bots.utils.Jackson;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
+import online.hegner.mwapigen.ttrpghistory.Site;
 import online.hegner.mwapigen.ttrpghistory.action.parameters.EditContentmodel;
 import online.hegner.mwapigen.ttrpghistory.common.NS;
 import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitle;
@@ -68,7 +69,7 @@ public class DriveThru extends DualBot {
 						}
 					);
 				
-				var parsed = Jackson.JSON_LENIENT.readValue(resp, DTResponse.class);
+				var parsed = Jackson.lenientJson(Site.PF).readValue(resp, DTResponse.class);
 				if(parsed.links.next != null) {
 					req = ClassicRequestBuilder.get("https://api.drivethrurpg.com"+parsed.links.next);
 				}

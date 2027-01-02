@@ -22,6 +22,7 @@ import online.hegner.mwapigen.ttrpghistory.common.pageref.MWTitleLike;
 import spark.Request;
 import spark.Response;
 import spark.Route;
+import tools.jackson.databind.ObjectMapper;
 
 @Slf4j
 @Setter
@@ -34,6 +35,7 @@ public abstract class RPEndpoint<T> implements Route {
 	private final Class<T> parameterType;
 	private final String endpoint;
 	protected Wiki wiki;
+	protected ObjectMapper json;
 	protected Scheduler scheduler;
 	
 	public abstract RPResult handle(RestProviderBot bot, T param) throws Exception;
@@ -45,7 +47,7 @@ public abstract class RPEndpoint<T> implements Route {
 			try {
 				scheduler.initBot(wiki, scheduler.getDiscord(), bot);
 				var bytes = request.bodyAsBytes();
-				param = Jackson.JSON_LENIENT.readValue(bytes, parameterType);
+				param = json.readValue(bytes, parameterType);
 				log.info("Requesting {} with param {}", endpoint, param);
 				var res = handle(bot, param);
 				return wiki.getJson().writeValueAsString(res);

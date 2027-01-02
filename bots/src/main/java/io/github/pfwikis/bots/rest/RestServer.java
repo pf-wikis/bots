@@ -7,6 +7,7 @@ import java.util.List;
 import io.github.classgraph.ClassGraph;
 import io.github.pfwikis.bots.common.Wiki;
 import io.github.pfwikis.bots.scheduler.Scheduler;
+import io.github.pfwikis.bots.utils.Jackson;
 import lombok.extern.slf4j.Slf4j;
 import spark.Spark;
 
@@ -18,6 +19,7 @@ public class RestServer {
 		for(var wiki:Wiki.values()) {
 			for(var endpoint : findAllEndpoints()) {
 				endpoint.setWiki(wiki);
+				endpoint.setJson(Jackson.lenientJson(wiki.getSite()));
 				endpoint.setScheduler(scheduler);
 				log.info("RPEndpoint POST /{}/{}", wiki.getCode(), endpoint.getEndpoint());
 				post("/"+wiki.getCode()+"/"+endpoint.getEndpoint(), endpoint);

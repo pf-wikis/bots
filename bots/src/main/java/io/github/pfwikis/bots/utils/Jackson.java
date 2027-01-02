@@ -28,9 +28,8 @@ import tools.jackson.datatype.guava.GuavaModule;
 
 public class Jackson {
 
-	private static final ObjectMapper JSON;
 	private static final Map<Site, ObjectMapper> PER_SITE;
-	public static final ObjectMapper JSON_LENIENT;
+	private static final Map<Site, ObjectMapper> LENIENT_PER_SITE;
 	public static final ObjectMapper YAML;
 	public static final JsonNodeFactory NODES;
 	static {
@@ -56,26 +55,20 @@ public class Jackson {
 		.addModule(new GuavaModule())
 		.build();
 		
-		JSON = JsonMapper.builder()
+		var json = JsonMapper.builder()
 			.changeDefaultPropertyInclusion(v->v.withValueInclusion(Include.NON_EMPTY))
 			.disable(SerializationFeature.FAIL_ON_EMPTY_BEANS)
 			.enable(StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION)
 			.findAndAddModules()
 			.build();
-		PER_SITE = new EnumMap<Site, ObjectMapper>(Site.SET_ALL
-				.stream()
-				.collect(Collectors.toMap(
-					s->s,
-					s->JSON.rebuild()
-						.injectableValues(new InjectableValues.Std().addValue(Site.class, s))
-						.build()
-			)));
-		NODES = JSON.getNodeFactory();
+		PER_SITE = perSite(json);
+		NODES = json.getNodeFactory();
 		
-		JSON_LENIENT = JSON.rebuild()
+		var jsonLenient = json.rebuild()
 			.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
 			.withCoercionConfig(Enum.class, cfg->cfg.setCoercion(CoercionInputShape.EmptyString, CoercionAction.AsNull))
 			.build();
+		LENIENT_PER_SITE = perSite(jsonLenient);
 	}
 	public static JsonNode stringNodeOrNull(String stringOrNull) {
 		if(stringOrNull == null)
@@ -83,7 +76,22 @@ public class Jackson {
 		return NODES.stringNode(stringOrNull);
 	}
 	
+	private static Map<Site, ObjectMapper> perSite(ObjectMapper om) {
+		return new EnumMap<Site, ObjectMapper>(Site.SET_ALL
+				.stream()
+				.collect(Collectors.toMap(
+					s->s,
+					s->om.rebuild()
+						.injectableValues(new InjectableValues.Std().addValue(Site.class, s))
+						.build()
+			)));
+	}
+
 	public static ObjectMapper json(Site site) {
 		return PER_SITE.get(site);
+	}
+	
+	public static ObjectMapper lenientJson(Site site) {
+		return LENIENT_PER_SITE.get(site);
 	}
 }
